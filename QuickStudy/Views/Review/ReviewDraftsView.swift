@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ReviewDraftsView: View {
+    let onSaved: ([UUID]) -> Void
+
     @Environment(StudyViewModel.self) private var studyViewModel
     @Environment(DraftStore.self) private var draftStore
     @Environment(StoreController.self) private var storeController
@@ -31,7 +33,8 @@ struct ReviewDraftsView: View {
     @AccessibilityFocusState private var isHeaderFocused: Bool
     @AccessibilityFocusState private var accessibilityFocusedCardID: UUID?
 
-    init(draft: DraftSet) {
+    init(draft: DraftSet, onSaved: @escaping ([UUID]) -> Void) {
+        self.onSaved = onSaved
         _draft = State(initialValue: draft)
         _lastGeneratedCards = State(initialValue: draft.cards)
     }
@@ -212,7 +215,7 @@ struct ReviewDraftsView: View {
         } message: {
             Text(regenerateErrorMessage)
         }
-        .sheet(isPresented: $showPaywall) { PaywallView(surface: .truncation) }
+        .paywallSheet(isPresented: $showPaywall, surface: .truncation)
         .sheet(item: $sourceCard) { card in
             CardSourceSheet(card: card, document: draft.document)
         }
@@ -280,6 +283,7 @@ struct ReviewDraftsView: View {
 
     private func finishSave() {
         isFinished = true
+        onSaved(validCards.map(\.id))
         didSave = true
         showSave = false
         finish()

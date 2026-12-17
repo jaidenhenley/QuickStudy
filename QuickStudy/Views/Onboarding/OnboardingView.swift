@@ -34,16 +34,6 @@ struct OnboardingView: View {
                         switch page {
                         case .welcome:
                             OnboardingWelcomePage(focus: $focusedPage) { onboarding.advance() }
-                        case .howItWorks:
-                            OnboardingHowItWorksPage(focus: $focusedPage) { onboarding.advance() }
-                        case .aiIntro:
-                            OnboardingAIIntroPage(setup: onboarding.draftingSetup, focus: $focusedPage) { onboarding.advance() }
-                        case .camera:
-                            OnboardingCameraPage(
-                                focus: $focusedPage,
-                                onAllow: { Task { await onboarding.requestCameraAccess() } },
-                                onLater: { onboarding.advance() }
-                            )
                         case .firstSource:
                             OnboardingFirstSourcePage(focus: $focusedPage) { choice in
                                 analytics.record(.onboardingCompleted)

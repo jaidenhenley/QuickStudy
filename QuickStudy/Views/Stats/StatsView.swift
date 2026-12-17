@@ -86,8 +86,14 @@ struct StatsView: View {
                             .accessibilityAddTraits(.isHeader)
 
                         ForEach(statsViewModel.toughest) { card in
-                            StatToughCardRow(card: card)
-                                .appTransition(.opacity.combined(with: .move(edge: .top)))
+                            NavigationLink {
+                                QuizSessionView(cards: studyViewModel.drillCards(startingWith: card.id))
+                            } label: {
+                                StatToughCardRow(card: card)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Starts a drill of your missed cards")
+                            .appTransition(.opacity.combined(with: .move(edge: .top)))
                         }
                     }
 

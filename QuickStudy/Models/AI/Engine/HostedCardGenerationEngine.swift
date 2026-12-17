@@ -78,7 +78,9 @@ struct HostedCardGenerationEngine: CardGenerating {
                 answer: $0.answer,
                 sourceExcerpt: $0.sourceExcerpt,
                 explanation: $0.explanation,
-                distractors: DistractorRefiner.refine($0.distractors, answer: $0.answer, source: text)
+                distractors: DistractorRefiner.refine(
+                    $0.distractors, answer: $0.answer, source: text, excerpt: $0.sourceExcerpt
+                )
             )
         }
     }

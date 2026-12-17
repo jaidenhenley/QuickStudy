@@ -29,9 +29,9 @@ struct ImportModifiers: ViewModifier {
             } message: {
                 Text(coordinator.replaceDraftMessage)
             }
-            .sheet(isPresented: $coordinator.showReview) {
+            .sheet(isPresented: $coordinator.showReview, onDismiss: { coordinator.presentSavedCards() }) {
                 if let draft = draftStore.pending {
-                    ReviewDraftsView(draft: draft)
+                    ReviewDraftsView(draft: draft, onSaved: coordinator.noteSavedCards)
                         .environment(studyViewModel)
                         .environment(draftStore)
                         .environment(studyViewModel.store)
@@ -64,8 +64,8 @@ struct ImportModifiers: ViewModifier {
                     draftStore: draftStore
                 )
             }
-            .sheet(isPresented: $coordinator.showPaywall) {
-                PaywallView(surface: .exhausted)
+            .paywallSheet(isPresented: $coordinator.showPaywall, surface: .exhausted) {
+                coordinator.resumeAfterUpgrade()
             }
             .sheet(
                 isPresented: $coordinator.showSourcePicker,
@@ -91,9 +91,21 @@ struct ImportModifiers: ViewModifier {
                     coordinator.stashPastedText(text)
                 }
             }
-            .sheet(isPresented: $coordinator.showTypeCards) {
-                TypeCardsView()
+            .sheet(isPresented: $coordinator.showTypeCards, onDismiss: { coordinator.presentSavedCards() }) {
+                TypeCardsView(onSaved: coordinator.noteSavedCards)
                     .environment(studyViewModel)
+            }
+            .sheet(
+                isPresented: $coordinator.showSavedCards,
+                onDismiss: { coordinator.startSavedCardsQuiz(study: studyViewModel) }
+            ) {
+                CardsSavedSheet(
+                    savedCount: coordinator.savedCardIDs.count,
+                    quizMinutes: TodayViewModel.estimatedMinutes(
+                        forCards: min(coordinator.savedCardIDs.count, StudyViewModel.sessionSize)
+                    ),
+                    onQuiz: { coordinator.quizzesSavedCards = true }
+                )
             }
             .fullScreenCover(
                 isPresented: $coordinator.showScanCapture,

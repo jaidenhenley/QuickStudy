@@ -2682,6 +2682,154 @@
         }
       }
     },
+    "%lld cards saved" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld card saved"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cards saved"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjeta guardada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas guardadas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas guardadas"
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjeta guardada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas guardadas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas guardadas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carte enregistrée"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartes enregistrées"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartes enregistrées"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Karte gesichert"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Karten gesichert"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード%lld枚を保存しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 %lld장을 저장했어요"
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartão salvo"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartões salvos"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartões salvos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld cards will be added to %@." : {
       "localizations" : {
         "en" : {
@@ -3784,36 +3932,76 @@
         }
       }
     },
-    "%lld generations a month · long documents count as more" : {
+    "%lld generations a month instead of %lld" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld generations a month instead of %2$lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld generaciones al mes en lugar de %2$lld"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld generaciones al mes en lugar de %2$lld"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld générations par mois · les longs documents comptent pour plusieurs"
+            "value" : "%1$lld générations par mois au lieu de %2$lld"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Generierungen pro Monat · lange Dokumente zählen mehrfach"
+            "value" : "%1$lld Generierungen pro Monat statt %2$lld"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "毎月%lld回の生成 · 長い書類は複数回分"
+            "value" : "毎月の生成が%2$lld回から%1$lld回に"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매월 생성 %lld회 · 긴 문서는 더 많이 차감"
+            "value" : "매월 생성 %2$lld회 대신 %1$lld회"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld gerações por mês · documentos longos usam mais de uma"
+            "value" : "%1$lld gerações por mês em vez de %2$lld"
+          }
+        }
+      }
+    },
+    "%lld more are ready when you want them" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more is ready when you want it"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more are ready when you want them"
+                }
+              }
+            }
           }
         },
         "es-419" : {
@@ -3822,19 +4010,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generación al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más lista para cuando quieras"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generaciones al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más listas para cuando quieras"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generaciones al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más listas para cuando quieras"
                 }
               }
             }
@@ -3846,19 +4034,245 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generación al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más lista para cuando quieras"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generaciones al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más listas para cuando quieras"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld generaciones al mes · los documentos largos consumen más"
+                  "value" : "Hay %lld más listas para cuando quieras"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld autre est prête quand tu veux"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld autres sont prêtes quand tu veux"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld autres sont prêtes quand tu veux"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere ist bereit, wenn du magst"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere sind bereit, wenn du magst"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あと%lld枚、好きなときに学習できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원할 때 %lld장 더 학습할 수 있어요"
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld pronto para quando você quiser"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld prontos para quando você quiser"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld prontos para quando você quiser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more cards on your weakest topic" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more card on your weakest topic"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more cards on your weakest topic"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjeta más de tu tema más débil"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas más de tu tema más débil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas más de tu tema más débil"
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjeta más de tu tema más débil"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas más de tu tema más débil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tarjetas más de tu tema más débil"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld carte de plus sur ton point faible"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartes de plus sur ton point faible"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cartes de plus sur ton point faible"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere Karte zu deinem schwächsten Thema"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere Karten zu deinem schwächsten Thema"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いちばん苦手なテーマのカードをあと%lld枚"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 취약한 주제의 카드 %lld장 더"
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld cartão sobre seu tema mais fraco"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld cartões sobre seu tema mais fraco"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mais %lld cartões sobre seu tema mais fraco"
                 }
               }
             }
@@ -6655,98 +7069,6 @@
         }
       }
     },
-    "10 free generations a month" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 générations gratuites par mois"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 kostenlose Generierungen pro Monat"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "毎月10回の無料生成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매월 무료 생성 10회"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 gerações gratuitas por mês"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 generaciones gratuitas al mes"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 generaciones gratuitas al mes"
-          }
-        }
-      }
-    },
-    "A sample biology set. Feel the loop before you add your own." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un paquet d’exemple de biologie. Teste le principe avant d’ajouter tes propres notes."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Beispiel-Set zu Biologie. Erlebe den Ablauf, bevor du deine eigenen Inhalte hinzufügst."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生物のサンプルセットです。自分の資料を追加する前に、学習の流れを体験してみましょう。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "샘플 생물학 세트예요. 직접 추가하기 전에 학습 흐름을 체험해 보세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um conjunto de exemplo de biologia. Veja como funciona antes de adicionar o seu."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un conjunto de ejemplo de biología. Prueba cómo funciona antes de agregar el tuyo."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un conjunto de ejemplo de biología. Prueba cómo funciona antes de añadir el tuyo."
-          }
-        }
-      }
-    },
     "AI + Input" : {
       "localizations" : {
         "fr" : {
@@ -6983,52 +7305,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "AI reads it and writes Q&A. Edit anything." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’IA lit tout ça et écrit des questions-réponses. Modifie ce que tu veux."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die KI liest es und schreibt Fragen und Antworten. Du kannst alles bearbeiten."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIが読み取って、問題と答えを作成します。自由に編集できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI가 읽고 문제와 답을 만들어요. 무엇이든 편집할 수 있어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A IA lê o conteúdo e escreve perguntas e respostas. Edite o que quiser."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA lo lee y escribe preguntas y respuestas. Edita lo que quieras."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La IA lo lee y escribe preguntas y respuestas. Edita lo que quieras."
           }
         }
       }
@@ -7907,51 +8183,45 @@
         }
       }
     },
-    "After your first set, generations run on-device and never leave it." : {
+    "All %lld fixed. They'll come back tomorrow to make it stick." : {
       "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Après ton premier paquet, les générations se font sur l’appareil et n’en sortent jamais."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach deinem ersten Set laufen Generierungen auf dem Gerät und verlassen es nie."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初のセット以降、生成はデバイス上で行われ、データが外部に出ることはありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 세트 이후에는 기기 내에서 생성되며 기기 밖으로 나가지 않아요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depois do seu primeiro conjunto, as gerações rodam no aparelho e nunca saem dele."
-          }
-        },
-        "es-419" : {
+        "en" : {
           "variations" : {
-            "device" : {
-              "ipad" : {
+            "plural" : {
+              "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Después de tu primer conjunto, las generaciones se hacen en tu iPad y nunca salen de él."
+                  "value" : "%lld fixed. It'll come back tomorrow to make it stick."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Después de tu primer conjunto, las generaciones se hacen en tu iPhone y nunca salen de él."
+                  "value" : "All %lld fixed. They'll come back tomorrow to make it stick."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld corregida. Volverá mañana para que se te quede."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Las %lld corregidas. Volverán mañana para que se te queden."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Las %lld corregidas. Volverán mañana para que se te queden."
                 }
               }
             }
@@ -7959,17 +8229,101 @@
         },
         "es-ES" : {
           "variations" : {
-            "device" : {
-              "ipad" : {
+            "plural" : {
+              "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Después de tu primer conjunto, las generaciones se hacen en tu iPad y nunca salen de él."
+                  "value" : "%lld corregida. Volverá mañana para que se te quede."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Las %lld corregidas. Volverán mañana para que se te queden."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Después de tu primer conjunto, las generaciones se hacen en tu iPhone y nunca salen de él."
+                  "value" : "Las %lld corregidas. Volverán mañana para que se te queden."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld corrigée. Elle reviendra demain pour bien l’ancrer."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Les %lld sont corrigées. Elles reviendront demain pour bien les ancrer."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Les %lld sont corrigées. Elles reviendront demain pour bien les ancrer."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld geschafft. Morgen kommt sie noch einmal, damit sie sitzt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Alle %lld geschafft. Morgen kommen sie noch einmal, damit sie sitzen."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld枚すべて正解できました。定着させるため、明日また出題します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld장 모두 맞혔어요. 확실히 기억하도록 내일 다시 나와요."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld corrigido. Ele volta amanhã para fixar."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Todos os %lld corrigidos. Eles voltam amanhã para fixar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Todos os %lld corrigidos. Eles voltam amanhã para fixar."
                 }
               }
             }
@@ -8069,48 +8423,48 @@
         }
       }
     },
-    "Allow camera access" : {
+    "Always free" : {
       "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autoriser l’accès à l’appareil photo"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamerazugriff erlauben"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カメラへのアクセスを許可"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카메라 접근 허용"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir acesso à câmera"
-          }
-        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir acceso a la cámara"
+            "value" : "Siempre gratis"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitir acceso a la cámara"
+            "value" : "Siempre gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours gratuit"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer kostenlos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつでも無料"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항상 무료"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre grátis"
           }
         }
       }
@@ -8910,52 +9264,6 @@
         }
       }
     },
-    "Capture your source" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Capture ta source"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erfasse deine Quelle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資料を取り込む"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "학습 자료 담기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Capture sua fonte"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Captura tu fuente"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Captura tu fuente"
-          }
-        }
-      }
-    },
     "Card %lld" : {
       "localizations" : {
         "fr" : {
@@ -9610,76 +9918,6 @@
         }
       }
     },
-    "Choose Not now and every draft stays on-device." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisis « Pas maintenant » et chaque brouillon reste sur l’appareil."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle „Nicht jetzt“, dann bleibt jeder Entwurf auf dem Gerät."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「今はしない」を選ぶと、すべての作成がデバイス上で行われます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‘나중에’를 선택하면 모든 초안이 기기 내에서 작성돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha “Agora não” e todos os rascunhos ficam no aparelho."
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Elige “Ahora no” y todos los borradores se quedan en tu iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Elige “Ahora no” y todos los borradores se quedan en tu iPhone."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Elige “Ahora no” y todos los borradores se quedan en tu iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Elige “Ahora no” y todos los borradores se quedan en tu iPhone."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "Choose PDF" : {
       "localizations" : {
         "fr" : {
@@ -9814,6 +10052,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elegir foto"
+          }
+        }
+      }
+    },
+    "Choose a photo" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una foto"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une photo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto auswählen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 선택"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha uma foto"
           }
         }
       }
@@ -10051,154 +10335,6 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Cloud drafting makes better cards. Your text is sent to Apple’s Private Cloud Compute or to QuickStudy’s server, which uses Anthropic’s Claude. Claude deletes it within 30 days. Not Now drafts on this iPhone."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Cloud drafting on any iPhone, whenever you need it." : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "La rédaction dans le cloud sur n’importe quel iPad, quand tu en as besoin."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "La rédaction dans le cloud sur n’importe quel iPhone, quand tu en as besoin."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Erstellen in der Cloud, auf jedem iPad und wann immer du es brauchst."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Erstellen in der Cloud, auf jedem iPhone und wann immer du es brauchst."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "どのiPadでも、必要なときにクラウドで作成できます。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "どのiPhoneでも、必要なときにクラウドで作成できます。"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "필요할 때면 언제든, 어떤 iPad에서든 클라우드에서 초안을 만들어요."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "필요할 때면 언제든, 어떤 iPhone에서든 클라우드에서 초안을 만들어요."
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Criação na nuvem em qualquer iPad, sempre que você precisar."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Criação na nuvem em qualquer iPhone, sempre que você precisar."
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Redacción en la nube en cualquier iPad, cuando la necesites."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Redacción en la nube en cualquier iPhone, cuando la necesites."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Redacción en la nube en cualquier iPad, cuando la necesites."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Redacción en la nube en cualquier iPhone, cuando la necesites."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Cloud drafting on any iPad, whenever you need it."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Cloud drafting on any iPhone, whenever you need it."
                 }
               }
             }
@@ -12680,48 +12816,150 @@
         }
       }
     },
-    "Drafts run on Apple's servers with your permission. Your text isn't stored." : {
+    "Drill %lld missed cards" : {
       "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Drill %lld missed card"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Drill %lld missed cards"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjeta fallada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjetas falladas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjetas falladas"
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjeta fallada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjetas falladas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Practicar %lld tarjetas falladas"
+                }
+              }
+            }
+          }
+        },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La rédaction se fait sur les serveurs d’Apple, avec ton autorisation. Ton texte n’est pas stocké."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "S’entraîner sur %lld carte ratée"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "S’entraîner sur %lld cartes ratées"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "S’entraîner sur %lld cartes ratées"
+                }
+              }
+            }
           }
         },
         "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entwürfe laufen mit deiner Erlaubnis auf Apple-Servern. Dein Text wird nicht gespeichert."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falsche Karte üben"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falsche Karten üben"
+                }
+              }
+            }
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "許可した場合、作成はAppleのサーバで行われます。テキストは保存されません。"
+            "value" : "間違えた%lld枚を練習する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "허락하면 초안이 Apple 서버에서 작성돼요. 텍스트는 저장되지 않아요."
+            "value" : "틀린 카드 %lld장 집중 연습"
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os rascunhos são criados nos servidores da Apple, com a sua permissão. Seu texto não é armazenado."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los borradores se ejecutan en los servidores de Apple con tu permiso. Tu texto no se almacena."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los borradores se ejecutan en los servidores de Apple con tu permiso. Tu texto no se almacena."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Treinar %lld cartão errado"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Treinar %lld cartões errados"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Treinar %lld cartões errados"
+                }
+              }
+            }
           }
         }
       }
@@ -13090,6 +13328,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "API externa"
+          }
+        }
+      }
+    },
+    "Extra practice won't change when cards come back." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La práctica extra no cambia cuándo vuelven las tarjetas."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La práctica extra no cambia cuándo vuelven las tarjetas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’entraînement en plus ne change pas la date de retour des cartes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliches Üben ändert nicht, wann Karten wiederkommen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加で練習しても、次に復習する日は変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가로 연습해도 카드가 다시 나오는 날짜는 바뀌지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Praticar a mais não muda quando os cartões voltam."
           }
         }
       }
@@ -13692,6 +13976,52 @@
         }
       }
     },
+    "From %@ · uses 1 free generation" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@ · usa 1 generación gratuita"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@ · usa 1 generación gratuita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiré de %@ · utilise 1 génération gratuite"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus %@ · verbraucht 1 kostenlose Generierung"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」から · 無料生成を1回使用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "출처: %@ · 무료 생성 1회 사용"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@ · usa 1 geração gratuita"
+          }
+        }
+      }
+    },
     "From %@, page %lld" : {
       "localizations" : {
         "en" : {
@@ -14066,164 +14396,6 @@
         }
       }
     },
-    "Generate %lld cards on %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Generate %1$lld cards on %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Générer %#@cards@ sur %2$@"
-          },
-          "substitutions" : {
-            "cards" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg carte"
-                    }
-                  },
-                  "many" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg cartes"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg cartes"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%#@cards@ zum Thema „%2$@“ generieren"
-          },
-          "substitutions" : {
-            "cards" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Karte"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Karten"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「%2$@」のカードを%1$lld枚生成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@ 관련 카드 %1$lld장 생성"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerar %1$lld cartões sobre %2$@"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generar %#@cards@ sobre %2$@"
-          },
-          "substitutions" : {
-            "cards" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjeta"
-                    }
-                  },
-                  "many" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjetas"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjetas"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generar %#@cards@ sobre %2$@"
-          },
-          "substitutions" : {
-            "cards" : {
-              "argNum" : 1,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjeta"
-                    }
-                  },
-                  "many" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjetas"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg tarjetas"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "Generate cards" : {
       "localizations" : {
         "fr" : {
@@ -14500,52 +14672,6 @@
         }
       }
     },
-    "Go to Library" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aller à la bibliothèque"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zur Bibliothek"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ライブラリへ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보관함으로 이동"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ir para a Biblioteca"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ir a la biblioteca"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ir a la biblioteca"
-          }
-        }
-      }
-    },
     "Handwriting Mode" : {
       "localizations" : {
         "fr" : {
@@ -14634,52 +14760,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oculta"
-          }
-        }
-      }
-    },
-    "How it works" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comment ça marche"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "So funktioniert’s"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使いかた"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용 방법"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Como funciona"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cómo funciona"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cómo funciona"
           }
         }
       }
@@ -15052,6 +15132,52 @@
         }
       }
     },
+    "Later" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más tarde"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más tarde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Später"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais tarde"
+          }
+        }
+      }
+    },
     "Lecture slides, readings, handouts" : {
       "localizations" : {
         "fr" : {
@@ -15094,52 +15220,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diapositivas de clase, lecturas, material de apoyo"
-          }
-        }
-      }
-    },
-    "Let's make your first set" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Créons ton premier paquet"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erstellen wir dein erstes Set"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最初のセットを作りましょう"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 세트를 만들어 봐요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vamos criar seu primeiro conjunto"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hagamos tu primer conjunto"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hagamos tu primer conjunto"
           }
         }
       }
@@ -15232,52 +15312,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vinculado a tus apuntes"
-          }
-        }
-      }
-    },
-    "Long PDFs and full chapters" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Longs PDF et chapitres entiers"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lange PDFs und ganze Kapitel"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "長いPDFや章全体にも対応"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "긴 PDF와 챕터 전체"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDFs longos e capítulos inteiros"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF largos y capítulos completos"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF largos y capítulos completos"
           }
         }
       }
@@ -15522,6 +15556,52 @@
         }
       }
     },
+    "Make Your First Set" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea tu primer conjunto"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea tu primer conjunto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer ton premier paquet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstes Set erstellen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のセットを作成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 세트 만들기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie seu primeiro conjunto"
+          }
+        }
+      }
+    },
     "Manage Subscription" : {
       "localizations" : {
         "fr" : {
@@ -15564,98 +15644,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestionar suscripción"
-          }
-        }
-      }
-    },
-    "Manual cards and every study mode are always unlimited." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les cartes manuelles et tous les modes d’étude sont toujours illimités."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eigene Karten und alle Lernmodi sind immer unbegrenzt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "手入力のカードとすべての学習モードは、いつでも無制限です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직접 만든 카드와 모든 학습 모드는 항상 무제한이에요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartões manuais e todos os modos de estudo são sempre ilimitados."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las tarjetas manuales y todos los modos de estudio siempre son ilimitados."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las tarjetas manuales y todos los modos de estudio siempre son ilimitados."
-          }
-        }
-      }
-    },
-    "Manual cards, always free" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartes manuelles, toujours gratuites"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eigene Karten, immer kostenlos"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "手入力のカードはいつでも無料"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "직접 만든 카드는 항상 무료"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartões manuais, sempre grátis"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarjetas manuales, siempre gratis"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarjetas manuales, siempre gratis"
           }
         }
       }
@@ -15706,53 +15694,7 @@
         }
       }
     },
-    "Maybe later" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus tard"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vielleicht später"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "あとで"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "나중에 할게요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talvez depois"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Más tarde"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Más tarde"
-          }
-        }
-      }
-    },
-    "Missed %lld times · Drill" : {
+    "Missed %lld times" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -15760,91 +15702,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Missed %lld time · Drill"
+                  "value" : "Missed %lld time"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Missed %lld times · Drill"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ratée %lld fois · S’entraîner"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ratée %lld fois · S’entraîner"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ratée %lld fois · S’entraîner"
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Mal falsch · Üben"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld Mal falsch · Üben"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld回不正解 · 練習する"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번 틀림 · 집중 연습"
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Errou %lld vez · Treinar"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Errou %lld vezes · Treinar"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Errou %lld vezes · Treinar"
+                  "value" : "Missed %lld times"
                 }
               }
             }
@@ -15856,19 +15720,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld vez · Practicar"
+                  "value" : "Fallada %lld vez"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld veces · Practicar"
+                  "value" : "Fallada %lld veces"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld veces · Practicar"
+                  "value" : "Fallada %lld veces"
                 }
               }
             }
@@ -15880,19 +15744,97 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld vez · Practicar"
+                  "value" : "Fallada %lld vez"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld veces · Practicar"
+                  "value" : "Fallada %lld veces"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Fallada %lld veces · Practicar"
+                  "value" : "Fallada %lld veces"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ratée %lld fois"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ratée %lld fois"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ratée %lld fois"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mal falsch"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mal falsch"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld回不正解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 틀림"
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Errou %lld vez"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Errou %lld vezes"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Errou %lld vezes"
                 }
               }
             }
@@ -16198,52 +16140,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se han agotado las generaciones mensuales de Pro."
-          }
-        }
-      }
-    },
-    "More with Pro" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus avec Pro"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mehr mit Pro"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proでもっと便利に"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro로 더 많이"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mais com o Pro"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Más con Pro"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Más con Pro"
           }
         }
       }
@@ -16704,6 +16600,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No quedan tarjetas"
+          }
+        }
+      }
+    },
+    "No notes with you? Try a sample set" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No tienes apuntes a mano? Prueba un conjunto de ejemplo"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No tienes apuntes a mano? Prueba un conjunto de ejemplo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de notes sous la main ? Essaie un paquet d’exemple"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Notizen dabei? Beispiel-Set ausprobieren"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートが手元にない場合は、サンプルセットを試す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 노트가 없나요? 샘플 세트 체험하기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem anotações por perto? Experimente um conjunto de exemplo"
           }
         }
       }
@@ -17256,6 +17198,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entran apuntes.\nSalen tarjetas."
+          }
+        }
+      }
+    },
+    "Notes you already took a picture of" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apuntes que ya fotografiaste"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apuntes que ya has fotografiado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des notes que tu as déjà prises en photo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen, die du schon fotografiert hast"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮影済みのノートの写真"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 찍어 둔 노트 사진"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotações que você já fotografou"
           }
         }
       }
@@ -18061,200 +18049,6 @@
         }
       }
     },
-    "Or keep it on this iPhone" : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ou garde-le sur cet iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ou garde-le sur cet iPhone"
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Oder auf diesem iPad behalten"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Oder auf diesem iPhone behalten"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "またはこのiPad内で処理"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "またはこのiPhone内で処理"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "또는 이 iPad에서만 처리"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "또는 이 iPhone에서만 처리"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ou mantenha neste iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Ou mantenha neste iPhone"
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O déjalo en este iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O déjalo en este iPhone"
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O déjalo en este iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O déjalo en este iPhone"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Or keep it on this iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Or keep it on this iPhone"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Or start with your own" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ou commence avec tes propres notes"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oder starte mit deinen eigenen Inhalten"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "または自分の資料で始める"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "또는 직접 시작하기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ou comece com o seu"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O empieza con lo tuyo"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O empieza con lo tuyo"
-          }
-        }
-      }
-    },
     "Overall progress" : {
       "localizations" : {
         "fr" : {
@@ -18963,98 +18757,6 @@
         }
       }
     },
-    "Photo, PDF, or paste. Anything with text works." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo, PDF ou texte collé. Tout ce qui contient du texte fonctionne."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto, PDF oder eingesetzter Text. Alles mit Text funktioniert."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "写真、PDF、ペースト。文字があれば何でも使えます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사진, PDF, 붙여넣기. 텍스트만 있으면 뭐든 돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto, PDF ou texto colado. Qualquer coisa com texto funciona."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto, PDF o texto pegado. Sirve cualquier cosa con texto."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto, PDF o texto pegado. Sirve cualquier cosa con texto."
-          }
-        }
-      }
-    },
-    "Pick how you want to start. You can always add more later." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisis comment commencer. Tu pourras toujours en ajouter plus tard."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle, wie du anfangen willst. Du kannst jederzeit mehr hinzufügen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "始めかたを選んでください。あとからいつでも追加できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시작할 방법을 골라요. 나중에 언제든 더 추가할 수 있어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha como quer começar. Você pode adicionar mais depois."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige cómo quieres empezar. Siempre podrás agregar más después."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige cómo quieres empezar. Siempre podrás añadir más después."
-          }
-        }
-      }
-    },
     "Please try again." : {
       "localizations" : {
         "fr" : {
@@ -19284,52 +18986,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Private Cloud Compute no está disponible por ahora. Inténtalo de nuevo en un momento."
-          }
-        }
-      }
-    },
-    "Private by default" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privé par défaut"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standardmäßig privat"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プライバシーを標準で保護"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기본은 비공개"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privado por padrão"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privado por defecto"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privado por defecto"
           }
         }
       }
@@ -20109,154 +19765,6 @@
         }
       }
     },
-    "QuickStudy drafts flashcards with Apple Intelligence, on this iPhone or in Apple's Private Cloud Compute." : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy rédige des cartes avec Apple Intelligence, sur cet iPad ou dans Private Cloud Compute d’Apple."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy rédige des cartes avec Apple Intelligence, sur cet iPhone ou dans Private Cloud Compute d’Apple."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy erstellt Lernkarten mit Apple Intelligence, auf diesem iPad oder in Apples Private Cloud Compute."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy erstellt Lernkarten mit Apple Intelligence, auf diesem iPhone oder in Apples Private Cloud Compute."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudyは、Apple Intelligenceを使って、このiPad上またはAppleのPrivate Cloud Computeでフラッシュカードを作成します。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudyは、Apple Intelligenceを使って、このiPhone上またはAppleのPrivate Cloud Computeでフラッシュカードを作成します。"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy는 이 iPad 또는 Apple의 Private Cloud Compute에서 Apple Intelligence로 플래시카드 초안을 만들어요."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy는 이 iPhone 또는 Apple의 Private Cloud Compute에서 Apple Intelligence로 플래시카드 초안을 만들어요."
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O QuickStudy cria flashcards com o Apple Intelligence, neste iPad ou no Private Cloud Compute da Apple."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O QuickStudy cria flashcards com o Apple Intelligence, neste iPhone ou no Private Cloud Compute da Apple."
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy redacta tarjetas con Apple Intelligence, en este iPad o en Private Cloud Compute de Apple."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy redacta tarjetas con Apple Intelligence, en este iPhone o en Private Cloud Compute de Apple."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy redacta tarjetas con Apple Intelligence, en este iPad o en Private Cloud Compute de Apple."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy redacta tarjetas con Apple Intelligence, en este iPhone o en Private Cloud Compute de Apple."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy drafts flashcards with Apple Intelligence, on this iPad or in Apple's Private Cloud Compute."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy drafts flashcards with Apple Intelligence, on this iPhone or in Apple's Private Cloud Compute."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "QuickStudy has been rebuilt around studying every day." : {
       "localizations" : {
         "fr" : {
@@ -20349,154 +19857,6 @@
         }
       }
     },
-    "QuickStudy turns notes into flashcards using Apple Intelligence, right on this iPhone." : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy transforme tes notes en cartes avec Apple Intelligence, directement sur cet iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy transforme tes notes en cartes avec Apple Intelligence, directement sur cet iPhone."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy macht aus Notizen Lernkarten, mit Apple Intelligence direkt auf diesem iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy macht aus Notizen Lernkarten, mit Apple Intelligence direkt auf diesem iPhone."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudyは、Apple Intelligenceを使って、このiPad上でノートをフラッシュカードにします。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudyは、Apple Intelligenceを使って、このiPhone上でノートをフラッシュカードにします。"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy는 Apple Intelligence를 사용해 이 iPad에서 바로 노트를 플래시카드로 만들어요."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy는 Apple Intelligence를 사용해 이 iPhone에서 바로 노트를 플래시카드로 만들어요."
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O QuickStudy transforma anotações em flashcards com o Apple Intelligence, direto neste iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "O QuickStudy transforma anotações em flashcards com o Apple Intelligence, direto neste iPhone."
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy convierte tus apuntes en tarjetas con Apple Intelligence, directamente en este iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy convierte tus apuntes en tarjetas con Apple Intelligence, directamente en este iPhone."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy convierte tus apuntes en tarjetas con Apple Intelligence, directamente en este iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy convierte tus apuntes en tarjetas con Apple Intelligence, directamente en este iPhone."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy turns notes into flashcards using Apple Intelligence, right on this iPad."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "QuickStudy turns notes into flashcards using Apple Intelligence, right on this iPhone."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "QuickStudy's Server" : {
       "localizations" : {
         "fr" : {
@@ -20543,48 +19903,140 @@
         }
       }
     },
-    "RECOMMENDED · 90 SECONDS" : {
+    "Quiz Me Now" : {
       "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RECOMMANDÉ · 90 SECONDES"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EMPFOHLEN · 90 SEKUNDEN"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "おすすめ · 90秒"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "추천 · 90초"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RECOMENDADO · 90 SEGUNDOS"
-          }
-        },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RECOMENDADO · 90 SEGUNDOS"
+            "value" : "Hacer el quiz ahora"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RECOMENDADO · 90 SEGUNDOS"
+            "value" : "Hacer el quiz ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer le quiz"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt quizzen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐクイズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 퀴즈 풀기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer o quiz agora"
+          }
+        }
+      }
+    },
+    "Quizzes, typed cards and streaks are always free. Long documents count as more than one generation." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los quizzes, las tarjetas que escribes y las rachas siempre son gratis. Los documentos largos cuentan como más de una generación."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los quizzes, las tarjetas que escribes y las rachas siempre son gratis. Los documentos largos cuentan como más de una generación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les quiz, les cartes saisies et les séries sont toujours gratuits. Les longs documents comptent pour plusieurs générations."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz, selbst eingegebene Karten und Serien sind immer kostenlos. Lange Dokumente zählen als mehrere Generierungen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイズ、入力したカード、連続記録はいつでも無料です。長い書類は複数回分の生成として数えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퀴즈, 직접 입력한 카드, 연속 학습은 항상 무료예요. 긴 문서는 생성 횟수가 여러 번 차감돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quizzes, cartões digitados e sequências são sempre grátis. Documentos longos contam como mais de uma geração."
+          }
+        }
+      }
+    },
+    "Rate QuickStudy" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calificar QuickStudy"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valorar QuickStudy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter QuickStudy"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickStudy bewerten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickStudyを評価"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuickStudy 평가하기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaliar o QuickStudy"
           }
         }
       }
@@ -21291,6 +20743,258 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reanudar %@"
+          }
+        }
+      }
+    },
+    "Retry %lld Missed Cards" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Retry %lld Missed Card"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Retry %lld Missed Cards"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjeta fallada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjetas falladas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjetas falladas"
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjeta fallada"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjetas falladas"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Reintentar %lld tarjetas falladas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refaire %lld carte ratée"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refaire %lld cartes ratées"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refaire %lld cartes ratées"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falsche Karte wiederholen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld falsche Karten wiederholen"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間違えた%lld枚をもう一度"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "틀린 카드 %lld장 다시 풀기"
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refazer %lld cartão errado"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refazer %lld cartões errados"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Refazer %lld cartões errados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Retry · %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry · %1$lld of %2$lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repaso · %1$lld de %2$lld"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repaso · %1$lld de %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattrapage · %1$lld sur %2$lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholung · %1$lld von %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再挑戦 · %1$lld/%2$lld"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 풀기 · %1$lld/%2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova tentativa · %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Retry, question %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry, question %1$lld of %2$lld"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repaso, pregunta %1$lld de %2$lld"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repaso, pregunta %1$lld de %2$lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattrapage, question %1$lld sur %2$lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholung, Frage %1$lld von %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再挑戦、%2$lld問中%1$lld問目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 풀기, %2$lld문제 중 %1$lld번째 문제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova tentativa, pergunta %1$lld de %2$lld"
           }
         }
       }
@@ -22419,6 +22123,52 @@
         }
       }
     },
+    "See Results" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver resultados"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver resultados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les résultats"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnis ansehen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結果を見る"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결과 보기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver resultado"
+          }
+        }
+      }
+    },
     "Selected" : {
       "localizations" : {
         "fr" : {
@@ -22461,6 +22211,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleccionada"
+          }
+        }
+      }
+    },
+    "Send Feedback" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar comentarios"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar comentarios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer un commentaire"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback senden"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードバックを送信"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "피드백 보내기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar feedback"
           }
         }
       }
@@ -23397,52 +23193,6 @@
         }
       }
     },
-    "Snap your notes" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photographie tes notes"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografiere deine Notizen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ノートを撮影"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "노트를 찍어요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografe suas anotações"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografía tus apuntes"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografía tus apuntes"
-          }
-        }
-      }
-    },
     "Some sections weren't drafted" : {
       "localizations" : {
         "fr" : {
@@ -23857,52 +23607,6 @@
         }
       }
     },
-    "Spaced repetition surfaces what you need next." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La répétition espacée fait remonter ce qu’il te faut ensuite."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intervallwiederholung zeigt dir, was als Nächstes dran ist."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "間隔反復で、次に学ぶべきカードが表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "간격 반복으로 다음에 필요한 카드를 보여줘요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A repetição espaçada mostra o que você precisa revisar em seguida."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La repetición espaciada te muestra lo que necesitas después."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La repetición espaciada te muestra lo que necesitas después."
-          }
-        }
-      }
-    },
     "Spell Check" : {
       "localizations" : {
         "fr" : {
@@ -23991,6 +23695,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Empezar sesión"
+          }
+        }
+      }
+    },
+    "Starts a drill of your missed cards" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza una práctica con las tarjetas que fallaste"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza una práctica con las tarjetas que has fallado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lance un entraînement sur tes cartes ratées"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet eine Übung mit deinen falschen Karten"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間違えたカードの練習を始めます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "틀린 카드 집중 연습을 시작해요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia um treino com os cartões que você errou"
           }
         }
       }
@@ -24175,98 +23925,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estudiar"
-          }
-        }
-      }
-    },
-    "Study smart, daily" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Étudie malin, chaque jour"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Täglich clever lernen"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "毎日、効率よく学習"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "매일, 똑똑하게 학습"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estude com inteligência, todo dia"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estudia con inteligencia, a diario"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estudia con inteligencia, a diario"
-          }
-        }
-      }
-    },
-    "Study, quiz and edit offline anytime, anywhere." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Étudie, fais des quiz et modifie hors connexion, où et quand tu veux."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lerne, übe im Quiz und bearbeite offline, jederzeit und überall."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "学習、クイズ、編集は、いつでもどこでもオフラインでできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "언제 어디서나 오프라인으로 학습하고, 퀴즈를 풀고, 편집할 수 있어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estude, faça quizzes e edite off-line, a qualquer hora e em qualquer lugar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estudia, haz cuestionarios y edita sin conexión, cuando y donde quieras."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estudia, haz tests y edita sin conexión, cuando y donde quieras."
           }
         }
       }
@@ -26089,154 +25747,6 @@
         }
       }
     },
-    "This iPhone doesn't run Apple Intelligence, so QuickStudy drafts your cards in the cloud." : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Cet iPad ne prend pas en charge Apple Intelligence, donc QuickStudy rédige tes cartes dans le cloud."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Cet iPhone ne prend pas en charge Apple Intelligence, donc QuickStudy rédige tes cartes dans le cloud."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dieses iPad unterstützt Apple Intelligence nicht, daher erstellt QuickStudy deine Karten in der Cloud."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Dieses iPhone unterstützt Apple Intelligence nicht, daher erstellt QuickStudy deine Karten in der Cloud."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "このiPadはApple Intelligenceに対応していないため、QuickStudyはクラウドでカードを作成します。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "このiPhoneはApple Intelligenceに対応していないため、QuickStudyはクラウドでカードを作成します。"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "이 iPad는 Apple Intelligence를 지원하지 않아서 QuickStudy가 클라우드에서 카드 초안을 만들어요."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "이 iPhone은 Apple Intelligence를 지원하지 않아서 QuickStudy가 클라우드에서 카드 초안을 만들어요."
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPad não tem o Apple Intelligence, então o QuickStudy cria seus cartões na nuvem."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPhone não tem o Apple Intelligence, então o QuickStudy cria seus cartões na nuvem."
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPad no tiene Apple Intelligence, así que QuickStudy redacta tus tarjetas en la nube."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPhone no tiene Apple Intelligence, así que QuickStudy redacta tus tarjetas en la nube."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPad no tiene Apple Intelligence, así que QuickStudy redacta tus tarjetas en la nube."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Este iPhone no tiene Apple Intelligence, así que QuickStudy redacta tus tarjetas en la nube."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "This iPad doesn't run Apple Intelligence, so QuickStudy drafts your cards in the cloud."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "This iPhone doesn't run Apple Intelligence, so QuickStudy drafts your cards in the cloud."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "This iPhone doesn't support on-device AI." : {
       "localizations" : {
         "fr" : {
@@ -27013,52 +26523,6 @@
         }
       }
     },
-    "Three steps. Under a minute." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trois étapes. Moins d’une minute."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drei Schritte. In unter einer Minute."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3ステップ、1分以内。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "세 단계, 1분이면 충분해요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Três passos. Menos de um minuto."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tres pasos. Menos de un minuto."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tres pasos. Menos de un minuto."
-          }
-        }
-      }
-    },
     "Title" : {
       "localizations" : {
         "fr" : {
@@ -27335,52 +26799,6 @@
         }
       }
     },
-    "Try a demo set" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essayer un paquet de démo"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beispiel-Set ausprobieren"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サンプルセットを試す"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "샘플 세트 체험하기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experimente um conjunto de demonstração"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prueba un conjunto de ejemplo"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prueba un conjunto de ejemplo"
-          }
-        }
-      }
-    },
     "Try again." : {
       "localizations" : {
         "fr" : {
@@ -27423,6 +26841,154 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Try them now while your notes are fresh. It takes about %lld minutes." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Try them now while your notes are fresh. It takes about %lld minute."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Try them now while your notes are fresh. It takes about %lld minutes."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Toma alrededor de %lld minuto."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Toma alrededor de %lld minutos."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Toma alrededor de %lld minutos."
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Se tarda alrededor de %lld minuto."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Se tarda alrededor de %lld minutos."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pruébalas ahora que tienes los apuntes frescos. Se tarda alrededor de %lld minutos."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste-les maintenant, tant que tes notes sont fraîches. Il faut environ %lld minute."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste-les maintenant, tant que tes notes sont fraîches. Il faut environ %lld minutes."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste-les maintenant, tant que tes notes sont fraîches. Il faut environ %lld minutes."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Probier sie gleich aus, solange deine Notizen noch frisch sind. Das dauert etwa %lld Minute."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Probier sie gleich aus, solange deine Notizen noch frisch sind. Das dauert etwa %lld Minuten."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容を覚えているうちに試してみましょう。約%lld分で終わります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내용이 생생할 때 바로 풀어 보세요. %lld분 정도 걸려요."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste agora, enquanto suas anotações estão frescas. Leva cerca de %lld minuto."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste agora, enquanto suas anotações estão frescas. Leva cerca de %lld minutos."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Teste agora, enquanto suas anotações estão frescas. Leva cerca de %lld minutos."
+                }
+              }
+            }
           }
         }
       }
@@ -27663,52 +27229,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribir tarjetas"
-          }
-        }
-      }
-    },
-    "Type your own cards and study with every mode, unlimited." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisis tes propres cartes et étudie avec tous les modes, sans limite."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gib eigene Karten ein und lerne mit jedem Modus, unbegrenzt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自分でカードを入力して、すべてのモードで無制限に学習できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드를 직접 입력하고 모든 학습 모드를 무제한으로 사용하세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digite seus próprios cartões e estude com todos os modos, sem limites."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe tus propias tarjetas y estudia con todos los modos, sin límite."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribe tus propias tarjetas y estudia con todos los modos, sin límite."
           }
         }
       }
@@ -27985,6 +27505,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar API externa"
+          }
+        }
+      }
+    },
+    "Use your real notes. Your first quiz is a few minutes away." : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa tus propios apuntes. Tu primer quiz está a pocos minutos."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa tus propios apuntes. Tu primer quiz está a pocos minutos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilise tes vraies notes. Ton premier quiz est à quelques minutes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm deine echten Notizen. Dein erstes Quiz ist nur ein paar Minuten entfernt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のノートを使いましょう。最初のクイズまで、ほんの数分です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실제 노트를 사용해 보세요. 몇 분이면 첫 퀴즈를 풀 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use suas próprias anotações. Seu primeiro quiz está a poucos minutos."
           }
         }
       }
@@ -28357,200 +27923,6 @@
         }
       }
     },
-    "We draft your cards" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On rédige tes cartes"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wir erstellen deine Karten"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "カードを自動で作成"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "카드 초안은 저희가 만들어요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Criamos seus cartões"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redactamos tus tarjetas"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Redactamos tus tarjetas"
-          }
-        }
-      }
-    },
-    "We'll ask for camera access next. Photos are read on this iPhone; the text from them helps draft your cards." : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "On te demandera ensuite l’accès à l’appareil photo. Les photos sont lues sur cet iPad ; le texte qui en est extrait sert à rédiger tes cartes."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "On te demandera ensuite l’accès à l’appareil photo. Les photos sont lues sur cet iPhone ; le texte qui en est extrait sert à rédiger tes cartes."
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Als Nächstes fragen wir nach Kamerazugriff. Fotos werden auf diesem iPad gelesen; der daraus gewonnene Text hilft beim Erstellen deiner Karten."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Als Nächstes fragen wir nach Kamerazugriff. Fotos werden auf diesem iPhone gelesen; der daraus gewonnene Text hilft beim Erstellen deiner Karten."
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "次にカメラへのアクセスを求めます。写真はこのiPad上で読み取られ、そこから得た文字がカードの作成に使われます。"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "次にカメラへのアクセスを求めます。写真はこのiPhone上で読み取られ、そこから得た文字がカードの作成に使われます。"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "다음 단계에서 카메라 접근 권한을 요청할게요. 사진은 이 iPad에서 읽히고, 사진 속 텍스트로 카드 초안을 만들어요."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "다음 단계에서 카메라 접근 권한을 요청할게요. 사진은 이 iPhone에서 읽히고, 사진 속 텍스트로 카드 초안을 만들어요."
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Vamos pedir acesso à câmera em seguida. As fotos são lidas neste iPad, e o texto delas ajuda a criar seus cartões."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Vamos pedir acesso à câmera em seguida. As fotos são lidas neste iPhone, e o texto delas ajuda a criar seus cartões."
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "A continuación pediremos acceso a la cámara. Las fotos se leen en este iPad; el texto que contienen ayuda a redactar tus tarjetas."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "A continuación pediremos acceso a la cámara. Las fotos se leen en este iPhone; el texto que contienen ayuda a redactar tus tarjetas."
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "A continuación pediremos acceso a la cámara. Las fotos se leen en este iPad; el texto que contienen ayuda a redactar tus tarjetas."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "A continuación pediremos acceso a la cámara. Las fotos se leen en este iPhone; el texto que contienen ayuda a redactar tus tarjetas."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "We'll ask for camera access next. Photos are read on this iPad; the text from them helps draft your cards."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "We'll ask for camera access next. Photos are read on this iPhone; the text from them helps draft your cards."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "We'll surface this one again tomorrow." : {
       "localizations" : {
         "fr" : {
@@ -28593,6 +27965,348 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te la volveremos a mostrar mañana."
+          }
+        }
+      }
+    },
+    "Welcome back. %lld cards are ready." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Welcome back. %lld card is ready."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Welcome back. %lld cards are ready."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Hay %lld tarjeta lista."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Hay %lld tarjetas listas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Hay %lld tarjetas listas."
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Hay %lld tarjeta lista."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Hay %lld tarjetas listas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Hay %lld tarjetas listas."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. %lld carte est prête."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. %lld cartes sont prêtes."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. %lld cartes sont prêtes."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schön, dass du wieder da bist. %lld Karte ist bereit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schön, dass du wieder da bist. %lld Karten sind bereit."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おかえりなさい。カード%lld枚の準備ができています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 만나 반가워요. 카드 %lld장이 준비됐어요."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. %lld cartão está pronto."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. %lld cartões estão prontos."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. %lld cartões estão prontos."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Welcome back. Start with %lld cards, the rest can wait." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Welcome back. Start with %lld card, the rest can wait."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Welcome back. Start with %lld cards, the rest can wait."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Empieza con %lld tarjeta, el resto puede esperar."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Empieza con %lld tarjetas, el resto puede esperar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Qué bueno verte de nuevo. Empieza con %lld tarjetas, el resto puede esperar."
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Empieza con %lld tarjeta, el resto puede esperar."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Empieza con %lld tarjetas, el resto puede esperar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nos alegra verte de nuevo. Empieza con %lld tarjetas, el resto puede esperar."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. Commence par %lld carte, le reste peut attendre."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. Commence par %lld cartes, le reste peut attendre."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Content de te revoir. Commence par %lld cartes, le reste peut attendre."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schön, dass du wieder da bist. Fang mit %lld Karte an, der Rest kann warten."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schön, dass du wieder da bist. Fang mit %lld Karten an, der Rest kann warten."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おかえりなさい。まずは%lld枚から。残りは後で大丈夫です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 만나 반가워요. %lld장부터 시작하고 나머지는 나중에 해도 돼요."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. Comece com %lld cartão, o resto pode esperar."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. Comece com %lld cartões, o resto pode esperar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Que bom ver você de novo. Comece com %lld cartões, o resto pode esperar."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "What are you studying?" : {
+      "localizations" : {
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué estás estudiando?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué estás estudiando?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce que tu étudies ?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was lernst du gerade?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何を勉強していますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무엇을 공부하고 있나요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que você está estudando?"
           }
         }
       }
@@ -28919,193 +28633,147 @@
         }
       }
     },
-    "Works offline" : {
+    "Works on iPhones without Apple Intelligence" : {
       "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonctionne hors connexion"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funktioniert offline"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "オフラインで使える"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오프라인 지원"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona off-line"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona sin conexión"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funciona sin conexión"
-          }
-        }
-      }
-    },
-    "Works on every iPhone" : {
-      "localizations" : {
-        "fr" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Fonctionne sur tous les iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Fonctionne sur tous les iPhone"
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funktioniert auf jedem iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funktioniert auf jedem iPhone"
-                }
-              }
-            }
-          }
-        },
-        "ja" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "すべてのiPadで使える"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "すべてのiPhoneで使える"
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "모든 iPad에서 작동"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "모든 iPhone에서 작동"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona em todos os iPads"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona em todos os iPhones"
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona en todos los iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona en todos los iPhone"
-                }
-              }
-            }
-          }
-        },
-        "es-ES" : {
-          "variations" : {
-            "device" : {
-              "ipad" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona en todos los iPad"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Funciona en todos los iPhone"
-                }
-              }
-            }
-          }
-        },
         "en" : {
           "variations" : {
             "device" : {
               "ipad" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Works on every iPad"
+                  "value" : "Works on iPads without Apple Intelligence"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Works on every iPhone"
+                  "value" : "Works on iPhones without Apple Intelligence"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona en iPad sin Apple Intelligence"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona en iPhone sin Apple Intelligence"
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona en iPad sin Apple Intelligence"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona en iPhone sin Apple Intelligence"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fonctionne sur les iPad sans Apple Intelligence"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fonctionne sur les iPhone sans Apple Intelligence"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funktioniert auf iPads ohne Apple Intelligence"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funktioniert auf iPhones ohne Apple Intelligence"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apple Intelligence非対応のiPadでも使える"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apple Intelligence非対応のiPhoneでも使える"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apple Intelligence를 지원하지 않는 iPad에서도 작동"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apple Intelligence를 지원하지 않는 iPhone에서도 작동"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona em iPads sem o Apple Intelligence"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Funciona em iPhones sem o Apple Intelligence"
                 }
               }
             }
@@ -29829,6 +29497,154 @@
         }
       }
     },
+    "You're offline. Cards will be drafted on this iPhone." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You're offline. Cards will be drafted on this iPad."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You're offline. Cards will be drafted on this iPhone."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Estás sin conexión. Las tarjetas se redactarán en este iPad."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Estás sin conexión. Las tarjetas se redactarán en este iPhone."
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Estás sin conexión. Las tarjetas se redactarán en este iPad."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Estás sin conexión. Las tarjetas se redactarán en este iPhone."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu es hors connexion. Les cartes seront rédigées sur cet iPad."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu es hors connexion. Les cartes seront rédigées sur cet iPhone."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Du bist offline. Karten werden auf diesem iPad erstellt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Du bist offline. Karten werden auf diesem iPhone erstellt."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "オフラインです。カードはこのiPadで作成されます。"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "オフラインです。カードはこのiPhoneで作成されます。"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "오프라인 상태예요. 카드 초안은 이 iPad에서 만들어요."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "오프라인 상태예요. 카드 초안은 이 iPhone에서 만들어요."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "device" : {
+              "ipad" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você está off-line. Os cartões serão criados neste iPad."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Você está off-line. Os cartões serão criados neste iPhone."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "You're on QuickStudy Pro" : {
       "localizations" : {
         "fr" : {
@@ -30157,6 +29973,154 @@
         }
       }
     },
+    "Your best is %lld days. One session starts a new one." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your best is %lld day. One session starts a new one."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your best is %lld days. One session starts a new one."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld día. Con una sesión empiezas otra."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld días. Con una sesión empiezas otra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld días. Con una sesión empiezas otra."
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld día. Con una sesión empiezas otra."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld días. Con una sesión empiezas otra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tu mejor racha es de %lld días. Con una sesión empiezas otra."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ton record : %lld jour. Une session suffit pour repartir."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ton record : %lld jours. Une session suffit pour repartir."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ton record : %lld jours. Une session suffit pour repartir."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dein Rekord: %lld Tag. Mit einer Einheit startest du eine neue Serie."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dein Rekord: %lld Tage. Mit einer Einheit startest du eine neue Serie."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最長記録は%lld日です。1セッションで新しい記録が始まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최고 기록은 %lld일이에요. 한 세션이면 새로 시작할 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Seu recorde é de %lld dia. Uma sessão começa uma nova sequência."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Seu recorde é de %lld dias. Uma sessão começa uma nova sequência."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Seu recorde é de %lld dias. Uma sessão começa uma nova sequência."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Your current draft is unchanged. Try again in a moment." : {
       "localizations" : {
         "fr" : {
@@ -30245,52 +30209,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se perderán tus cambios."
-          }
-        }
-      }
-    },
-    "Your first set is drafted in the cloud with your permission, so you see what QuickStudy can do. Anthropic, which drafts it, deletes your text within 30 days." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ton premier paquet est rédigé dans le cloud avec ton autorisation, pour que tu voies ce que QuickStudy sait faire. Anthropic, qui le rédige, supprime ton texte sous 30 jours."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein erstes Set wird mit deiner Erlaubnis in der Cloud erstellt, damit du siehst, was QuickStudy kann. Anthropic erstellt es und löscht deinen Text innerhalb von 30 Tagen."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "許可した場合、最初のセットはクラウドで作成されるので、QuickStudyでできることを体験できます。作成を担当するAnthropicは、30日以内にテキストを削除します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "첫 세트는 허락을 받아 클라우드에서 초안을 만들어 QuickStudy로 무엇을 할 수 있는지 보여드려요. 초안을 만드는 Anthropic은 30일 이내에 텍스트를 삭제해요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu primeiro conjunto é criado na nuvem, com a sua permissão, para você ver o que o QuickStudy pode fazer. A Anthropic, que o cria, apaga seu texto em até 30 dias."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu primer conjunto se redacta en la nube con tu permiso, para que veas lo que QuickStudy puede hacer. Anthropic, que lo redacta, elimina tu texto en un plazo de 30 días."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu primer conjunto se redacta en la nube con tu permiso, para que veas lo que QuickStudy puede hacer. Anthropic, que lo redacta, elimina tu texto en un plazo de 30 días."
           }
         }
       }

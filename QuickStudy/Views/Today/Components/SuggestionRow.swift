@@ -12,6 +12,7 @@ struct SuggestionRow: View {
     let onGenerated: (UUID) -> Void
 
     @Environment(StudyViewModel.self) private var studyViewModel
+    @Environment(StoreController.self) private var store
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @ScaledMetric(relativeTo: .subheadline) private var tileSize = 44.0
@@ -35,14 +36,20 @@ struct SuggestionRow: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Generate \(suggestion.cardCount) cards on \(suggestion.topic)")
+                Text("\(suggestion.cardCount) more cards on your weakest topic")
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .lineLimit(2)
-                Text("From \(suggestion.sourceTitle) · on-device")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                Group {
+                    if store.isPro {
+                        Text("From \(suggestion.sourceTitle) · on-device")
+                    } else {
+                        Text("From \(suggestion.sourceTitle) · uses 1 free generation")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
             }
             .accessibilityElement(children: .combine)
 

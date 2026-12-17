@@ -39,6 +39,13 @@ struct SessionCard: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(todayViewModel.todayCardCount) cards, \(todayViewModel.estimatedMin) minutes")
 
+            if let note = todayViewModel.sessionNote {
+                Text(note)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.onPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             Button(action: onStart) {
                 Text("Start Session")
                     .font(.headline)
@@ -92,6 +99,8 @@ struct SessionCard: View {
                         .frame(width: 230, height: 230)
                         .offset(x: 70, y: -70)
                 }
+                // Clipping hides the circle's overflow but not its taps, which covered the streak link.
+                .allowsHitTesting(false)
         )
         .clipShape(RoundedRectangle(cornerRadius: AppRadius.xl))
         .appAnimation(Motion.snappy, value: showBreakdown)

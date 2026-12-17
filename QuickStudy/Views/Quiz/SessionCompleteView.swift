@@ -5,16 +5,20 @@
 //  Created by Jaiden Henley on 9/10/26.
 //
 
+import StoreKit
 import SwiftUI
 
 struct SessionCompleteView: View {
     let summary: QuizSessionViewModel.Summary
+    let onRetry: () -> Void
     let onAgain: () -> Void
     let onDone: () -> Void
 
     @AccessibilityFocusState private var headlineFocused: Bool
     @State private var appeared = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.requestReview) private var requestReview
+    @Environment(AppState.self) private var appState
 
     var body: some View {
         ScrollView {
@@ -95,6 +99,23 @@ struct SessionCompleteView: View {
                 .appGlassCard(cornerRadius: AppRadius.lg)
                 .appStagedReveal(1, shown: appeared)
 
+                if let fixed = summary.fixedCount {
+                    HStack(spacing: Spacing.md) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(Theme.success)
+                            .accessibilityHidden(true)
+                        Text("All \(fixed) fixed. They'll come back tomorrow to make it stick.")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(Spacing.base)
+                    .appGlassCard(cornerRadius: AppRadius.lg)
+                    .accessibilityElement(children: .combine)
+                    .appStagedReveal(2, shown: appeared)
+                }
+
                 if !summary.reinforcement.isEmpty {
                     Text("NEEDS REINFORCEMENT")
                         .font(.caption)
@@ -116,12 +137,31 @@ struct SessionCompleteView: View {
         }
         .scrollEdgeEffectStyle(.soft, for: .bottom)
         .safeAreaInset(edge: .bottom) {
-            Button(action: summary.hasMoreDue ? onAgain : onDone) {
-                Text(summary.hasMoreDue ? String(localized: "One more session") : String(localized: "Done"))
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
+            VStack(spacing: Spacing.sm) {
+                if !summary.reinforcement.isEmpty {
+                    Button(action: onRetry) {
+                        Text("Retry \(summary.reinforcement.count) Missed Cards")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .appProminentButtonStyle(tint: Theme.primaryFill)
+
+                    Button(action: summary.hasMoreDue ? onAgain : onDone) {
+                        Text(nextStepLabel)
+                            .font(.headline)
+                            .foregroundStyle(Theme.primary)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.glass)
+                } else {
+                    Button(action: summary.hasMoreDue ? onAgain : onDone) {
+                        Text(nextStepLabel)
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                    }
+                    .appProminentButtonStyle(tint: Theme.primaryFill)
+                }
             }
-            .appProminentButtonStyle(tint: Theme.primaryFill)
             .padding(.horizontal, Spacing.lg)
             .padding(.bottom, Spacing.base)
             .appReadableWidth()
@@ -133,6 +173,20 @@ struct SessionCompleteView: View {
             await Task.yield()
             headlineFocused = true
         }
+        .task { await askForRatingIfEarned() }
         .onAppear { appeared = true }
+    }
+
+    private var nextStepLabel: String {
+        summary.hasMoreDue ? String(localized: "One more session") : String(localized: "Done")
+    }
+
+    /// Leaving the screen cancels the wait, so the request never lands on another task.
+    private func askForRatingIfEarned() async {
+        let tracker = RatingPromptTracker()
+        do { try await Task.sleep(for: .seconds(2)) } catch { return }
+        guard !appState.holdsRatingPrompt, tracker.shouldAsk(fixedEveryMiss: summary.fixedCount != nil) else { return }
+        tracker.markAsked()
+        requestReview()
     }
 }

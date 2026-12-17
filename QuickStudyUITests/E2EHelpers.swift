@@ -65,7 +65,7 @@ extension QSTestCase {
         return FrameWatch(frames: frames, blankFrames: blank, minDeviation: minimum)
     }
 
-    func advanceOnboarding(through labels: [String] = ["Get Started", "Continue", "Continue"]) {
+    func advanceOnboarding(through labels: [String] = ["Get Started"]) {
         for label in labels {
             guard app.buttons[label].waitForExistence(timeout: QSApp.uiTimeout) else {
                 XCTFail("Onboarding button '\(label)' missing")

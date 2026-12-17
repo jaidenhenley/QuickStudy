@@ -72,11 +72,16 @@ struct ContentView: View {
                 // Catches a renewal, lapse, refund or restore that happened while away.
                 Task { await store.refreshEntitlement() }
             } else {
+                if phase == .background { updateRatingHold() }
                 viewModel.flushPendingChanges()
                 Task { await analytics.flush() }
             }
         }
         .foregroundStyle(Theme.textPrimary)
+        .paywallSheet(
+            isPresented: presentations.isPresenting(.onboardingPaywall, settle: RootPresentationQueue.sheetSettle),
+            surface: .onboarding
+        )
         .environment(aiSettings)
         .environment(networkMonitor)
         .environment(store)
@@ -87,6 +92,7 @@ struct ContentView: View {
             analytics.record(.deviceCapability(hasOnDeviceModel: AICapability.state(for: aiSettings) != .unsupportedDevice))
         }
         .onAppear {
+            updateRatingHold()
             presentLaunchSheetIfNeeded()
         }
         .fullScreenCover(
@@ -99,18 +105,17 @@ struct ContentView: View {
                     .environment(analytics)
             }
         }
-        // Onboarding's paywall waits for the first set the user made themselves, so the
-        // ask follows real value rather than landing before it. The delay lets the sheet
-        // that saved the set finish dismissing first.
-        .onChange(of: viewModel.userSetCount) { old, new in
-            guard new > old, OnboardingViewModel.isPaywallPending, !store.isPro else { return }
+        // Onboarding's paywall waits until the user leaves the results of the first quiz on
+        // their own cards, so the ask follows real value rather than landing before it. The
+        // delay lets the quiz finish popping first.
+        .onChange(of: appState.ownQuizzesFinished) { _, _ in
+            guard OnboardingViewModel.isPaywallPending, !store.isPro else { return }
             presentations.enqueue(.onboardingPaywall, after: RootPresentationQueue.sheetSettle)
         }
-        .sheet(isPresented: presentations.isPresenting(.onboardingPaywall, settle: RootPresentationQueue.sheetSettle)) {
-            PaywallView(surface: .onboarding)
-                .environment(store)
-                .environment(analytics)
-                .onAppear { OnboardingViewModel.setPaywallPending(false) }
+        .onChange(of: presentations.active) { _, item in
+            guard item == .onboardingPaywall else { return }
+            appState.holdsRatingPrompt = true
+            OnboardingViewModel.setPaywallPending(false)
         }
         .onChange(of: viewModel.isLibraryIssuePresented, initial: true) { _, isPresented in
             if isPresented { presentations.enqueue(.libraryIssue) }
@@ -167,6 +172,10 @@ struct ContentView: View {
         }
     }
 
+    private func updateRatingHold() {
+        appState.holdsRatingPrompt = OnboardingViewModel.isPaywallPending && !store.isPro
+    }
+
     private func presentLaunchSheetIfNeeded() {
         guard onboarding == nil, whatsNew == nil else { return }
         switch releaseTracker.launchSheet(
@@ -177,7 +186,7 @@ struct ContentView: View {
             // Marked now, not on finish, so quitting mid-onboarding and making sets later
             // can't make this install look like an upgrader.
             releaseTracker.markSeen()
-            onboarding = OnboardingViewModel(settings: aiSettings)
+            onboarding = OnboardingViewModel()
             presentations.enqueue(.onboarding)
         case .whatsNew(let note):
             // Upgraders have been using the app; they get release notes, not onboarding.
@@ -194,6 +203,7 @@ struct ContentView: View {
     private func finishOnboarding() {
         guard let choice = onboarding?.choice else { return }
         if !store.isPro { OnboardingViewModel.setPaywallPending(true) }
+        updateRatingHold()
         switch choice {
         case .demo:
             viewModel.demoModeEnabled = true

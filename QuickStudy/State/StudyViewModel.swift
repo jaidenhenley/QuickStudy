@@ -73,12 +73,43 @@ class StudyViewModel {
             .filter { $0.isDue(asOf: date, calendar: calendar) }
     }
 
+    /// What one session asks, so a week away or a long import never opens as a wall of cards.
+    static let sessionSize = 20
+    private static let drillSize = 10
+
+    /// Missed cards first, then the longest overdue. New cards have no due date and come last,
+    /// in the order they appear in their set.
+    func sessionCards(asOf date: Date = Date(), calendar: Calendar = .current) -> [StudyCard] {
+        let ordered = dueCards(asOf: date, calendar: calendar).enumerated().sorted { first, second in
+            if first.element.missCount != second.element.missCount {
+                return first.element.missCount > second.element.missCount
+            }
+            let firstDue = first.element.dueDate ?? .distantFuture
+            let secondDue = second.element.dueDate ?? .distantFuture
+            return firstDue == secondDue ? first.offset < second.offset : firstDue < secondDue
+        }
+        return ordered.prefix(Self.sessionSize).map(\.element)
+    }
+
+    /// The most-missed cards across the library, opening on the one the user tapped.
+    func drillCards(startingWith cardID: UUID) -> [StudyCard] {
+        let missed = savedSets.flatMap(\.cards)
+            .filter { $0.missCount > 0 }
+            .sorted { $0.missCount > $1.missCount }
+        guard let first = missed.first(where: { $0.id == cardID }) else { return [] }
+        return [first] + missed.filter { $0.id != cardID }.prefix(Self.drillSize - 1)
+    }
+
     func loadTodaySession(asOf date: Date = Date(), calendar: Calendar = .current) {
-        flashcards = dueCards(asOf: date, calendar: calendar)
+        flashcards = sessionCards(asOf: date, calendar: calendar)
     }
 
     func card(for cardID: UUID) -> StudyCard? {
         savedSets.lazy.compactMap { $0.cards.first { $0.id == cardID } }.first
+    }
+
+    func isUserSet(_ setID: UUID) -> Bool {
+        savedSets.contains { $0.id == setID && !isDemoSet($0) }
     }
 
     func box(for cardID: UUID) -> Int? {
@@ -110,7 +141,8 @@ class StudyViewModel {
             var wrong = DistractorRefiner.refine(
                 card.distractors,
                 answer: card.answer,
-                source: nil
+                source: nil,
+                excerpt: card.source?.excerpt
             )
 
             if wrong.count < 3 {
@@ -398,7 +430,7 @@ class StudyViewModel {
             }
             savedSets[index].cards.append(contentsOf: cards)
             savedSets[index].updatedAt = Date()
-            if engine.countsAgainstAllowance { GenerationAllowance.recordGeneration() }
+            if engine.countsAgainstAllowance && !store.isPro { GenerationAllowance.recordGeneration() }
             saveSavedSets()
         } catch {
             generationErrorMessage = Self.message(for: error)
@@ -662,7 +694,6 @@ class StudyViewModel {
             StudyCard(
                 question: card.question,
                 answer: card.answer,
-                missCount: card.missCount,
                 box: card.box,
                 dueDate: card.dueInDays.flatMap { calendar.date(byAdding: .day, value: $0, to: today) },
                 lastReviewedAt: card.box > 0 ? today : nil,

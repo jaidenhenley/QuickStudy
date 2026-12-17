@@ -77,7 +77,7 @@ struct WhatsNewView: View {
         .background(BackgroundView())
         .presentationDragIndicator(.visible)
         .appAnimation(value: whatsNew.showsProFeature)
-        .sheet(isPresented: $showPaywall) { PaywallView(surface: nil) }
+        .paywallSheet(isPresented: $showPaywall, surface: nil)
         .onAppear {
             whatsNew.refresh(settings: aiSettings, store: store)
             appeared = true

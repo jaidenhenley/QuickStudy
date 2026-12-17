@@ -15,6 +15,9 @@ final class LocalizationWalkTests: QSTestCase {
         // StoreKit draws the paywall in the store session's language, not the app's.
         let store = try StoreKitTesting.startSession()
         store.locale = Locale(identifier: Localized.localeIdentifier)
+        // The simulator keeps the store language after the session ends, which would turn the
+        // paywall French in the next English test.
+        addTeardownBlock { store.locale = Locale(identifier: "en_US") }
         launch(.freshInstall, .demoData, extraArguments: Localized.launchArguments)
         let language = Localized.language
 
@@ -130,7 +133,7 @@ final class LocalizationWalkTests: QSTestCase {
     private func submitAndReveal() {
         app.buttons[Localized.string("Submit")].tap()
         XCTAssertTrue(
-            app.buttons[Localized.string("Next question")].waitForExistence(timeout: QSApp.uiTimeout)
+            app.waitForAny([Localized.string("Next question"), Localized.string("See Results")], timeout: QSApp.uiTimeout) != nil
                 || app.waitForAny([Localized.string("One more session"), Localized.string("Done")], timeout: 2) != nil,
             "Answer was not revealed"
         )
@@ -138,8 +141,10 @@ final class LocalizationWalkTests: QSTestCase {
     }
 
     private func next() {
-        let next = app.buttons[Localized.string("Next question")]
-        if next.exists { next.tap() }
+        for label in ["Next question", "See Results"] {
+            let next = app.buttons[Localized.string(label)]
+            if next.exists { next.tap(); break }
+        }
         Thread.sleep(forTimeInterval: 1.2)
     }
 

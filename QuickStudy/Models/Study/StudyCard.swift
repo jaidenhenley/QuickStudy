@@ -62,9 +62,20 @@ struct StudyCard: Identifiable, Codable, Equatable {
         on date: Date = Date(),
         calendar: Calendar = .current
     ) {
-        box = correct ? ReviewSchedule.promote(box) : ReviewSchedule.demote(box)
-        if !correct { missCount += 1 }
+        let wasDue = isDue(asOf: date, calendar: calendar)
         lastReviewedAt = date
+
+        guard correct else {
+            missCount += 1
+            box = ReviewSchedule.demote(box)
+            // The quiz promises "tomorrow" for every miss, and a mature card's demoted box waits days.
+            dueDate = ReviewSchedule.newDueDate(forBox: ReviewSchedule.newBox, from: date, calendar: calendar)
+            return
+        }
+
+        // Practising ahead of schedule would otherwise push a card weeks out in one evening.
+        guard wasDue else { return }
+        box = ReviewSchedule.promote(box)
         dueDate = ReviewSchedule.newDueDate(forBox: box, from: date, calendar: calendar)
     }
 

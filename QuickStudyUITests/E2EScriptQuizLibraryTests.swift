@@ -790,7 +790,7 @@ final class E2EScriptQuizLibraryTests: QSTestCase {
     }
 
     func test_E_9() {
-        launch(.onboardedEmpty)
+        launch(.demoData)
         goToToday()
         let pill = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'free generations left'")).firstMatch
         XCTAssertTrue(pill.waitForExistence(timeout: 5), "no generations pill: \(app.labelSnapshot().sorted())")
@@ -815,7 +815,7 @@ final class E2EScriptQuizLibraryTests: QSTestCase {
 
     func test_E_10() throws {
         try StoreKitTesting.startSession()
-        launch(.onboardedEmpty)
+        launch(.demoData)
         goToToday()
         let pill = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'free generations left'")).firstMatch
         XCTAssertTrue(pill.waitForExistence(timeout: 5))
@@ -832,17 +832,22 @@ final class E2EScriptQuizLibraryTests: QSTestCase {
         Thread.sleep(forTimeInterval: 3)
         shot("E-10", "3-after-tap")
         dump("E-10", "3-after-tap")
-        let welcome = app.alerts["You\u{2019}re on QuickStudy Pro"].exists ? app.alerts["You\u{2019}re on QuickStudy Pro"] : app.alerts["You're on QuickStudy Pro"]
+        let welcome = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["You\u{2019}re on QuickStudy Pro", "You're on QuickStudy Pro"])).firstMatch
         if !welcome.waitForExistence(timeout: 12) {
             let system = SystemAlerts.springboard
-            note("E-10", "no welcome alert; springboard alerts: \(system.alerts.count) labels \(app.labelSnapshot().sorted()) alerts: \(app.alerts.allElementsBoundByIndex.map(\.label))")
+            note("E-10", "no welcome sheet; springboard alerts: \(system.alerts.count) labels \(app.labelSnapshot().sorted()) alerts: \(app.alerts.allElementsBoundByIndex.map(\.label))")
             shot("E-10", "3b-no-welcome")
             XCTFail("purchase did not complete through the paywall UI")
             return
         }
-        note("E-10", "welcome alert: \(welcome.label); \(welcome.staticTexts.allElementsBoundByIndex.map(\.label))")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Restore'")).firstMatch.exists, "paywall still up behind the welcome sheet")
+        for feature in ["Keeps drafting", "without Apple Intelligence", "150 generations a month"] {
+            let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", feature)).firstMatch
+            XCTAssertTrue(row.exists, "welcome sheet missing \(feature)")
+        }
+        note("E-10", "welcome sheet: \(app.labelSnapshot().sorted())")
         shot("E-10", "4-welcome")
-        welcome.buttons["Continue"].tap()
+        app.buttons["Continue"].tap()
         Thread.sleep(forTimeInterval: 2)
         shot("E-10", "5-after-continue")
         goToToday()
@@ -872,25 +877,18 @@ final class E2EScriptQuizLibraryTests: QSTestCase {
         dump("E-11", "1-restore-nothing")
         note("E-11", "after restore (no purchase): alerts \(app.alerts.allElementsBoundByIndex.map(\.label)) springboard alerts \(SystemAlerts.springboard.alerts.count); restore enabled \(restore.isEnabled) exists \(restore.exists)")
         XCTAssertFalse(BlankScreenCheck.evaluate(app: app).isBlank, "blank after restore")
-        // 2. A purchase appears on the account while the paywall is open, then Restore.
+        // 2. A purchase appears on the account while the paywall is open: the paywall closes
+        // itself and the welcome sheet follows.
         try StoreKitTesting.purchase(.monthly)
-        Thread.sleep(forTimeInterval: 1)
-        if app.alerts.count > 0 { app.alerts.firstMatch.buttons.firstMatch.tap(); Thread.sleep(forTimeInterval: 1) }
-        let restore2 = app.buttons["Restore Subscription"].exists ? app.buttons["Restore Subscription"] : app.buttons["Restore Purchases"]
-        if restore2.exists {
-            restore2.tap()
-            Thread.sleep(forTimeInterval: 5)
-        }
-        shot("E-11", "2-restore-after-purchase")
-        dump("E-11", "2-restore-after-purchase")
-        note("E-11", "after restore: labels \(app.labelSnapshot().sorted()); alerts \(app.alerts.allElementsBoundByIndex.map(\.label))")
-        XCTAssertEqual(app.state, .runningForeground)
-        // Close the paywall and Settings; entitlement should be refreshed on dismissal.
-        let close = app.buttons["Close"].exists ? app.buttons["Close"] : app.buttons["X"]
-        if close.exists { close.tap() } else { dismissSheet() }
+        let welcome = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["You\u{2019}re on QuickStudy Pro", "You're on QuickStudy Pro"])).firstMatch
+        XCTAssertTrue(welcome.waitForExistence(timeout: 12), "welcome sheet did not follow: \(app.labelSnapshot().sorted())")
+        shot("E-11", "2-welcome-after-purchase")
+        note("E-11", "after purchase: labels \(app.labelSnapshot().sorted())")
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Restore'")).firstMatch.exists, "paywall still up behind the welcome sheet")
+        app.buttons["Continue"].tap()
         Thread.sleep(forTimeInterval: 2)
-        shot("E-11", "3-after-close")
-        note("E-11", "settings after close: labels \(app.labelSnapshot().sorted())")
+        shot("E-11", "3-after-continue")
+        note("E-11", "settings after continue: labels \(app.labelSnapshot().sorted())")
         let proRow = text(containing: "Active").exists || app.buttons["Manage Subscription"].exists
         XCTAssertTrue(proRow, "restore did not move the app to Pro (Settings still shows Upgrade)")
     }

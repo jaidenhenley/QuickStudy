@@ -34,6 +34,7 @@ struct TodayView: View {
 
                 if !networkMonitor.isOnline && (aiSettings.mode == .externalAPI || store.willUseHostedGeneration) {
                     OfflineBanner(
+                        draftsOnDevice: aiSettings.mode == .onDevice && AIController.isOnDeviceModelAvailable,
                         canSwitchToOnDevice: aiSettings.mode == .externalAPI && !store.willUseHostedGeneration,
                         onOpenSettings: { showSettings = true }
                     )
@@ -114,7 +115,7 @@ struct TodayView: View {
                         .appAnimation(Motion.standard, value: todayViewModel.weakestCard?.id)
                     }
 
-                    if studyViewModel.canGenerateSuggestions, let suggestion = todayViewModel.suggestion {
+                    if studyViewModel.canGenerateSuggestions, todayViewModel.canGenerate, let suggestion = todayViewModel.suggestion {
                         Group {
                             Text("SUGGESTED")
                                 .font(.caption)
@@ -152,7 +153,7 @@ struct TodayView: View {
         }
         // Settings can change cloud consent and sample data, which Today derives from.
         .sheet(isPresented: $showSettings, onDismiss: refreshToday) { SettingsView() }
-        .sheet(isPresented: $showPaywall) { PaywallView(surface: .pill) }
+        .paywallSheet(isPresented: $showPaywall, surface: .pill)
         .onAppear { withAnimation(reduceMotion ? Motion.crossfade : Motion.snappy) { refreshToday() } }
         .onChange(of: studyViewModel.savedSets) { _, _ in
             withAnimation(reduceMotion ? Motion.crossfade : Motion.snappy) { refreshToday() }

@@ -7,10 +7,13 @@ extension QSTestCase {
     }
 
     var questionCounter: XCUIElement {
-        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Session, question'")).firstMatch
+        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Session, question' OR label BEGINSWITH 'Retry, question'")).firstMatch
     }
 
-    var nextButton: XCUIElement { app.buttons["Next question"] }
+    /// "See Results" replaces "Next question" on the last card.
+    var nextButton: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label IN %@", ["Next question", "See Results"])).firstMatch
+    }
 
     var submitButton: XCUIElement { app.buttons["Submit"] }
 

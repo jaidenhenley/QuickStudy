@@ -356,8 +356,17 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         note("B-11", "after New Set labels: \(app.labelSnapshot().sorted())")
         XCTAssertFalse(BlankScreenCheck.evaluate(app: app).isBlank, "Blank")
         let paywall = text(containing: "QuickStudy Pro").exists || app.buttons["Restore Subscription"].exists
-        XCTAssertTrue(paywall, "No paywall after New Set with the allowance spent")
-        XCTAssertFalse(app.navigationBars["New Set"].exists, "New Set sheet opened with no generations left")
+        XCTAssertFalse(paywall, "Paywall shown before a source was picked")
+        XCTAssertTrue(app.navigationBars["New Set"].exists, "New Set did not open with no generations left")
+
+        hittableButton(Source.typeCards).tap()
+        XCTAssertTrue(app.textFields["Set title"].waitForExistence(timeout: 6), "Type Cards blocked by the spent allowance")
+        app.buttons["Cancel"].tap()
+        Thread.sleep(forTimeInterval: 1)
+
+        chooseSource("B-11", label: Source.paste)
+        XCTAssertTrue(text(containing: "QuickStudy Pro").waitForExistence(timeout: 6), "No paywall after picking an AI source")
+        shot("B-11", "paywall")
     }
 
     func test_B_12() {
@@ -467,6 +476,7 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         XCTAssertTrue(save.exists && save.isEnabled, "Save disabled after two complete cards. Labels: \(app.labelSnapshot().sorted())")
         note("B-15", "save label: \(save.label)")
         save.tap()
+        answerSavedSheet(quiz: false)
         Thread.sleep(forTimeInterval: 2)
         shot("B-15", "after-save")
         dump("B-15", "after-save")
@@ -497,19 +507,21 @@ final class E2EScriptCreateReviewTests: QSTestCase {
     func test_B_17() {
         launch(.onboardedEmpty)
         startShortGeneration("B-17")
-        createButton.tap()
+        chooseSource("B-17", label: Source.paste)
         let alert = app.alerts["Replace your draft?"]
         XCTAssertTrue(alert.waitForExistence(timeout: 4), "No Replace your draft? alert while drafting")
         note("B-17", "alert: \(alert.staticTexts.allElementsBoundByIndex.map(\.label))")
-        XCTAssertTrue(alert.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'QuickStudy is still drafting '")).firstMatch.exists,
-                      "Alert does not say a draft is in progress")
+        // A short note can finish drafting while the source is being picked.
+        XCTAssertTrue(alert.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'QuickStudy is still drafting ' OR label BEGINSWITH 'You have a draft from '")).firstMatch.exists,
+                      "Alert does not say which draft would be lost")
         shot("B-17", "alert")
         alert.buttons["Cancel"].tap()
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertTrue(isDrafting, "Cancel on the alert stopped the draft")
-        createButton.tap()
+        XCTAssertTrue(isDrafting || readyCard.exists, "Cancel on the alert lost the draft")
+        chooseSource("B-17", label: Source.paste)
+        XCTAssertTrue(app.alerts["Replace your draft?"].waitForExistence(timeout: 4))
         app.alerts["Replace your draft?"].buttons["Replace"].tap()
-        XCTAssertTrue(app.navigationBars["New Set"].waitForExistence(timeout: QSApp.uiTimeout), "Replace did not open New Set")
+        XCTAssertTrue(app.navigationBars["Paste Text"].waitForExistence(timeout: QSApp.uiTimeout), "Replace did not open the chosen source")
         XCTAssertFalse(isDrafting, "Replace left the old draft running")
     }
 
@@ -872,7 +884,7 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         launch(.midDraft)
         openLibrary()
         XCTAssertTrue(readyCard.waitForExistence(timeout: 8))
-        createButton.tap()
+        chooseSource("C-9", label: Source.paste)
         let alert = app.alerts["Replace your draft?"]
         XCTAssertTrue(alert.waitForExistence(timeout: 4), "No Replace your draft? alert with a ready draft")
         let texts = alert.staticTexts.allElementsBoundByIndex.map(\.label)
@@ -883,10 +895,11 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         Thread.sleep(forTimeInterval: 1)
         XCTAssertTrue(readyCard.exists, "Cancel discarded the draft")
         XCTAssertFalse(app.navigationBars["New Set"].exists, "Cancel opened New Set")
-        createButton.tap()
+        chooseSource("C-9", label: Source.paste)
+        XCTAssertTrue(app.alerts["Replace your draft?"].waitForExistence(timeout: 4))
         app.alerts["Replace your draft?"].buttons["Replace"].tap()
-        XCTAssertTrue(app.navigationBars["New Set"].waitForExistence(timeout: QSApp.uiTimeout), "Replace did not open New Set")
-        app.navigationBars["New Set"].buttons["Close"].tap()
+        XCTAssertTrue(app.navigationBars["Paste Text"].waitForExistence(timeout: QSApp.uiTimeout), "Replace did not open the chosen source")
+        app.navigationBars["Paste Text"].buttons["Close"].tap()
         Thread.sleep(forTimeInterval: 1)
         XCTAssertFalse(readyCard.exists, "Replace kept the old draft")
     }

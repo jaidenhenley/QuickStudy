@@ -10,15 +10,18 @@ import Foundation
 /// vocabulary that never appears in the source. Exact-match filtering caught none of these.
 enum DistractorRefiner {
     private nonisolated static let paraphraseThreshold = 0.7
-    private nonisolated static let minLengthRatio = 0.4
+    /// The on-device model explains itself in its answers and keeps its wrong options short. Below
+    /// this the length gives the answer away, but other cards' answers, the fallback, do so more.
+    private nonisolated static let minLengthRatio = 0.3
     private nonisolated static let maxLengthRatio = 2.5
     private nonisolated static let absoluteSlack = 20
 
     /// Pass the whole document as `source` at generation time. At quiz time pass nil: a card
     /// only keeps its one-sentence excerpt, and a good confusable term from elsewhere in the
-    /// notes shares no words with it.
-    nonisolated static func refine(_ candidates: [String], answer: String, source: String?) -> [String] {
-        accept(candidates, answer: answer, existing: [], needed: 3, sourceTokens: source.map(tokens))
+    /// notes shares no words with it. `excerpt` is the one sentence the card is based on; with
+    /// it, a wrong answer that changes a single detail can be told apart from a paraphrase.
+    nonisolated static func refine(_ candidates: [String], answer: String, source: String?, excerpt: String? = nil) -> [String] {
+        accept(candidates, answer: answer, existing: [], needed: 3, sourceTokens: source.map(tokens), excerpt: excerpt)
     }
 
     /// Other cards' answers, used when the model produced fewer than three usable options.
@@ -42,19 +45,21 @@ enum DistractorRefiner {
         existing: [String],
         needed: Int,
         sourceTokens: Set<String>?,
+        excerpt: String? = nil,
         enforceQuality: Bool = true,
         matchesNumericKind: Bool = false
     ) -> [String] {
         guard needed > 0 else { return [] }
 
         let answerTokens = tokens(answer)
+        let excerptTokens = excerpt.map(tokens) ?? []
         let band = lengthBand(for: answer)
 
         var kept: [String] = []
         var seen = existing
 
         for candidate in candidates {
-            let text = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = closingSentence(candidate.trimmingCharacters(in: .whitespacesAndNewlines), like: answer)
             guard !text.isEmpty else { continue }
             guard text.caseInsensitiveCompare(answer) != .orderedSame else { continue }
             guard !seen.contains(where: { $0.caseInsensitiveCompare(text) == .orderedSame }) else { continue }
@@ -68,7 +73,10 @@ enum DistractorRefiner {
                 // The token rules do not apply when there are no tokens to compare, which
                 // is the case for any answer whose words are all under three characters.
                 let candidateTokens = tokens(text)
-                if !candidateTokens.isEmpty {
+                let changesOneDetail = changesDetail(
+                    text, of: answer, excerptTokens: excerptTokens, sourceTokens: sourceTokens
+                )
+                if !candidateTokens.isEmpty, !changesOneDetail {
                     if !answerTokens.isEmpty,
                        similarity(candidateTokens, answerTokens) >= paraphraseThreshold { continue }
                     // "about 97 percent" restates "roughly 97 percent" even though most words differ.
@@ -85,6 +93,38 @@ enum DistractorRefiner {
             if kept.count == needed { break }
         }
         return kept
+    }
+
+    /// "About 3 percent of Earth's water" shares nearly every word with the right answer, which
+    /// is what makes it a good wrong one. The word that changed has to come from the card's own
+    /// sentence, and its replacement must not: the same sentence often holds a synonym the
+    /// answer was reworded from, and swapping that in would leave a second correct option.
+    nonisolated private static func changesDetail(
+        _ candidate: String,
+        of answer: String,
+        excerptTokens: Set<String>,
+        sourceTokens: Set<String>?
+    ) -> Bool {
+        guard !excerptTokens.isEmpty else { return false }
+        let answerTokens = tokens(answer)
+        let candidateTokens = tokens(candidate)
+        var removed = answerTokens.subtracting(candidateTokens)
+        var added = candidateTokens.subtracting(answerTokens)
+
+        // "contain" and "contains" follow from the changed word; they are not changes themselves.
+        for word in removed {
+            guard !word.contains(where: \.isNumber),
+                  let inflected = added.first(where: { $0.hasPrefix(word) || word.hasPrefix($0) }) else { continue }
+            removed.remove(word)
+            added.remove(inflected)
+        }
+
+        guard (1...2).contains(removed.count), (1...2).contains(added.count) else { return false }
+        return removed.isSubset(of: excerptTokens)
+            && added.isDisjoint(with: excerptTokens)
+            && added.allSatisfy { word in
+                word.contains(where: \.isNumber) || sourceTokens?.contains(word) ?? true
+            }
     }
 
     /// Proportional bounds alone collapse for short answers: "ATP" accepts only two to
@@ -144,6 +184,14 @@ enum DistractorRefiner {
     nonisolated private static func isSentence(_ text: String) -> Bool {
         guard let last = text.last else { return false }
         return ".!?。！？".contains(last) && text.split(separator: " ").count > 3
+    }
+
+    /// The on-device model writes its answers as sentences and drops the final period from the
+    /// wrong ones, which would otherwise read as fragments and all be rejected.
+    nonisolated private static func closingSentence(_ text: String, like answer: String) -> String {
+        guard isSentence(answer), !isSentence(text), let last = text.last, last.isLetter || last.isNumber,
+              text.first?.isUppercase == true, text.split(separator: " ").count > 3 else { return text }
+        return text + "."
     }
 
     nonisolated private static func containsDigit(_ text: String) -> Bool {

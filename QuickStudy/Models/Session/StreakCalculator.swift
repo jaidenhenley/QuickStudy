@@ -14,6 +14,7 @@ struct StreakSummary {
         case missed
         case today
         case future
+        case beforeFirstSession
     }
 
     let current: Int
@@ -61,8 +62,10 @@ enum StreakCalculator {
         )
     }
 
-    /// Consumes freezes to cover gaps behind an active streak. The result must be
-    /// persisted — a freeze applied today has to stay applied tomorrow.
+    /// Consumes freezes to cover the gap behind an active streak, and only when there are
+    /// enough to cover all of it: a partly covered gap still breaks the streak, so spending
+    /// them would save nothing. The result must be persisted, since a freeze applied today
+    /// has to stay applied tomorrow.
     static func applyingFreezes(
         studiedDays: Set<Date>,
         frozenDays: Set<Date>,
@@ -72,19 +75,16 @@ enum StreakCalculator {
         let today = calendar.startOfDay(for: now)
         guard let mostRecent = studiedDays.filter({ $0 < today }).max() else { return frozenDays }
 
-        var updated = frozenDays
-        var remaining = max(0, studiedDays.count / daysPerFreeze - frozenDays.count)
+        var missed: Set<Date> = []
         var cursor = calendar.date(byAdding: .day, value: -1, to: today) ?? today
-
-        while cursor > mostRecent, remaining > 0 {
-            if !studiedDays.contains(cursor) && !updated.contains(cursor) {
-                updated.insert(cursor)
-                remaining -= 1
-            }
+        while cursor > mostRecent {
+            if !frozenDays.contains(cursor) { missed.insert(cursor) }
             guard let previous = calendar.date(byAdding: .day, value: -1, to: cursor) else { break }
             cursor = previous
         }
-        return updated
+
+        let available = max(0, studiedDays.count / daysPerFreeze - frozenDays.count)
+        return missed.count <= available ? frozenDays.union(missed) : frozenDays
     }
 
     private static func longestRun(
@@ -121,12 +121,15 @@ enum StreakCalculator {
         calendar: Calendar
     ) -> [StreakSummary.DayState] {
         guard let start = calendar.dateInterval(of: .weekOfYear, for: today)?.start else { return [] }
+        let firstStudied = studiedDays.min()
         return (0..<7).compactMap { offset in
             guard let day = calendar.date(byAdding: .day, value: offset, to: start) else { return nil }
             if studiedDays.contains(day) { return .studied }
             if frozenDays.contains(day) { return .frozen }
             if calendar.isDate(day, inSameDayAs: today) { return .today }
-            return day > today ? .future : .missed
+            if day > today { return .future }
+            guard let firstStudied, day > firstStudied else { return .beforeFirstSession }
+            return .missed
         }
     }
 }

@@ -110,4 +110,28 @@ struct StreakCalculatorTests {
         #expect(updated.contains(day(-2, from: today)))
         #expect(updated.count == 2)
     }
+
+    @Test func freezesAreKeptWhenTheyCannotCoverTheWholeGap() {
+        let today = today
+        let studied = Set((8...21).map { day(-$0, from: today) })
+
+        let updated = StreakCalculator.applyingFreezes(studiedDays: studied, frozenDays: [], now: today, calendar: calendar)
+        let summary = StreakCalculator.summary(studiedDays: studied, frozenDays: updated, now: today, calendar: calendar)
+
+        #expect(updated.isEmpty)
+        #expect(summary.freezesAvailable == 2)
+        #expect(summary.longest == 14)
+    }
+
+    @Test func daysBeforeTheFirstSessionAreNotMissed() throws {
+        // 2026-06-17 is a Wednesday; this calendar's week starts on Sunday.
+        let wednesday = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 17)))
+
+        let firstDay = StreakCalculator.summary(studiedDays: [wednesday], frozenDays: [], now: wednesday, calendar: calendar)
+        #expect(firstDay.week == [.beforeFirstSession, .beforeFirstSession, .beforeFirstSession, .studied, .future, .future, .future])
+
+        let monday = day(-2, from: wednesday)
+        let skippedTuesday = StreakCalculator.summary(studiedDays: [monday, wednesday], frozenDays: [], now: wednesday, calendar: calendar)
+        #expect(skippedTuesday.week == [.beforeFirstSession, .studied, .missed, .studied, .future, .future, .future])
+    }
 }

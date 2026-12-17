@@ -238,7 +238,7 @@ final class E2EScriptLifecycleMatrixTests: QSTestCase {
 
         XCTAssertTrue(reviewCardButton.waitForExistence(timeout: 8), "no ready status card (seed midDraft first)")
         capture(id, "04-library-ready-card")
-        createButton.tap()
+        chooseSource(id, label: Source.paste)
         let replace = app.alerts["Replace your draft?"]
         XCTAssertTrue(replace.waitForExistence(timeout: QSApp.uiTimeout), "New Set with a ready draft did not ask before replacing it")
         capture(id, "05-replace-draft-alert")

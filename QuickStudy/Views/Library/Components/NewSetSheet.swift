@@ -62,6 +62,10 @@ struct NewSetSheet: View {
                         SourceRow(title: "Paste Text", subtitle: "From Notes, Safari or any app", systemImage: "doc.text") {
                             choose(.paste)
                         }
+                        Divider().padding(.leading, Spacing.base)
+                        SourceRow(title: "Type Cards", subtitle: "Always free", systemImage: "keyboard") {
+                            choose(.typeCards)
+                        }
                     }
                     .appGlassCard(cornerRadius: AppRadius.lg)
 

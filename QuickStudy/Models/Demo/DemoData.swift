@@ -24,7 +24,6 @@ enum DemoData {
         let paragraph: Int
         var box: Int = 1
         var dueInDays: Int? = 0
-        var missCount: Int = 0
     }
 
     struct SetSpec {
@@ -77,7 +76,6 @@ enum DemoData {
                 distractors: [String(localized: "In the mitochondria.", table: "SampleSet"), String(localized: "In the nucleus.", table: "SampleSet"), String(localized: "In the ribosomes.", table: "SampleSet")],
                 page: 1, paragraph: 2
             ),
-            // The weakest card: the most misses drives WEAKEST CARD on Today.
             CardSpec(
                 question: String(localized: "What is chlorophyll?", table: "SampleSet"),
                 answer: String(localized: "The green pigment that absorbs red and blue light to power photosynthesis.", table: "SampleSet"),
@@ -87,14 +85,14 @@ enum DemoData {
                     String(localized: "A pigment that absorbs green light and reflects red light.", table: "SampleSet"),
                     String(localized: "The tissue that carries water up from the roots.", table: "SampleSet")
                 ],
-                page: 1, paragraph: 3, box: 1, missCount: 2
+                page: 1, paragraph: 3
             ),
             CardSpec(
                 question: String(localized: "What are the products of photosynthesis?", table: "SampleSet"),
                 answer: String(localized: "Glucose and oxygen.", table: "SampleSet"),
                 explanation: String(localized: "The equation ends in C6H12O6 and 6O2: sugar the plant keeps and oxygen it releases.", table: "SampleSet"),
                 distractors: [String(localized: "Carbon dioxide only.", table: "SampleSet"), String(localized: "Glucose and water.", table: "SampleSet"), String(localized: "Water and oxygen.", table: "SampleSet")],
-                page: 1, paragraph: 4, missCount: 1
+                page: 1, paragraph: 4
             ),
             CardSpec(
                 question: String(localized: "How does carbon dioxide get into a leaf?", table: "SampleSet"),

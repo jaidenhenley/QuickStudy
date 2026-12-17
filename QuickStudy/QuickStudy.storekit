@@ -22,7 +22,7 @@
           "codeOffers": [],
           "displayPrice": "4.99",
           "familyShareable": false,
-          "groupNumber": 1,
+          "groupNumber": 2,
           "internalID": "6700000001",
           "introductoryOffer": {
             "internalID": "6700000011",
@@ -84,6 +84,11 @@
           "familyShareable": false,
           "groupNumber": 1,
           "internalID": "6700000002",
+          "introductoryOffer": {
+            "internalID": "6700000012",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W"
+          },
           "localizations": [
             {
               "description": "Cloud generation on any iPhone.",

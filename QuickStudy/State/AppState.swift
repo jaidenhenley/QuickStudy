@@ -28,4 +28,19 @@ class AppState {
     /// Handed from onboarding to Library, which owns the import coordinator.
     var pendingImportSource: ImportCoordinator.ImportSource? = nil
 
+    /// Set by Today's empty state; Library opens New Set as it appears.
+    var opensNewSet = false
+
+    /// Bumped when the user leaves the results of a quiz on their own cards, which is when
+    /// the first paywall is allowed to appear.
+    private(set) var ownQuizzesFinished = 0
+
+    func noteOwnQuizFinished() {
+        ownQuizzesFinished += 1
+    }
+
+    /// True while the first paywall is still to come, or has shown since the app was last
+    /// opened. A rating request never shares a visit with it.
+    var holdsRatingPrompt = false
+
 }

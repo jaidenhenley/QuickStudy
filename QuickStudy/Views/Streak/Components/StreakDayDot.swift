@@ -45,7 +45,7 @@ struct StreakDayDot: View {
         case .frozen: return "snowflake"
         case .today: return "circle"
         case .missed: return "xmark"
-        case .future: return nil
+        case .future, .beforeFirstSession: return nil
         }
     }
 
@@ -56,6 +56,7 @@ struct StreakDayDot: View {
         case .today: return String(localized: "today")
         case .missed: return String(localized: "missed")
         case .future: return String(localized: "upcoming")
+        case .beforeFirstSession: return ""
         }
     }
 
@@ -72,7 +73,7 @@ struct StreakDayDot: View {
         case .studied: return .appStreak.opacity(0.18)
         case .frozen: return Color.appSecondary.opacity(0.18)
         case .today: return Color.appPrimary.opacity(0.18)
-        case .missed, .future: return Theme.chipFill
+        case .missed, .future, .beforeFirstSession: return Theme.chipFill
         }
     }
 }

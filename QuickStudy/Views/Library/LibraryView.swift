@@ -26,6 +26,7 @@ struct LibraryView: View {
 
     var body: some View {
         @Bindable var libraryViewModel = libraryViewModel
+        @Bindable var coordinator = coordinator
         let importHelper = DocumentImportHelper(
             isHandwritingMode: studyViewModel.isHandwritingMode,
             isUltraHandwritingMode: studyViewModel.isUltraHandwritingMode
@@ -144,10 +145,16 @@ struct LibraryView: View {
         }
         .navigationTitle("Library")
         .navigationBarTitleDisplayMode(.large)
+        .navigationDestination(item: $coordinator.quizRoute) { route in
+            QuizSessionView(cards: route.cards)
+                .environment(studyViewModel)
+        }
         .onAppear {
             refreshEntitlement()
             consumePendingSource()
+            consumeNewSetRequest()
         }
+        .onChange(of: appState.opensNewSet) { _, _ in consumeNewSetRequest() }
         .onChange(of: libraryViewModel.filter) { _, _ in announceResultCount() }
         .onChange(of: appState.pendingImportSource) { _, _ in consumePendingSource() }
         .onChange(of: aiSettings.mode) { _, _ in refreshEntitlement() }
@@ -214,16 +221,27 @@ struct LibraryView: View {
         AccessibilityNotification.Announcement(message).post()
     }
 
+    private func consumeNewSetRequest() {
+        guard appState.opensNewSet else { return }
+        appState.opensNewSet = false
+        injectCoordinatorDependencies()
+        coordinator.openSourcePicker()
+    }
+
     private func consumePendingSource() {
         guard let source = appState.pendingImportSource else { return }
         appState.pendingImportSource = nil
+        injectCoordinatorDependencies()
+        coordinator.pendingSource = source
+        coordinator.presentPendingSource()
+    }
+
+    private func injectCoordinatorDependencies() {
         // The onboarding handoff can land before ImportModifiers' onAppear has injected
         // these, and without them the consent and replace-draft checks are silently skipped.
         coordinator.draftStore = draftStore
         coordinator.aiSettings = aiSettings
         coordinator.storeController = store
-        coordinator.pendingSource = source
-        coordinator.presentPendingSource()
     }
 
     private func refreshEntitlement() {

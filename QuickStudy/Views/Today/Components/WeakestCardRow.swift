@@ -32,7 +32,7 @@ struct WeakestCardRow: View {
                     .font(.subheadline)
                     .fontWeight(.medium)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-                Text("Missed \(weakest.missCount) times · Drill")
+                Text("Drill \(weakest.drillCount) missed cards")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -47,5 +47,6 @@ struct WeakestCardRow: View {
         .padding(Spacing.base)
         .appGlassCard(cornerRadius: AppRadius.lg)
         .accessibilityElement(children: .combine)
+        .accessibilityValue("Missed \(weakest.missCount) times")
     }
 }

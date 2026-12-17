@@ -25,6 +25,7 @@ extension QSTestCase {
         static let photo = "Choose Photo, From your photo library"
         static let pdf = "Choose PDF, From Files"
         static let paste = "Paste Text, From Notes, Safari or any app"
+        static let typeCards = "Type Cards, Always free"
     }
 
     func openNewSetSheet(_ id: String) {
@@ -176,10 +177,20 @@ extension QSTestCase {
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "No Save checkmark on the Save sheet")
         XCTAssertTrue(confirm.isEnabled, "Save checkmark disabled")
         confirm.tap()
+        answerSavedSheet(quiz: false)
+    }
+
+    /// The sheet offering a quiz on the cards just saved.
+    func answerSavedSheet(quiz: Bool) {
+        let choice = app.buttons[quiz ? "Quiz Me Now" : "Later"]
+        XCTAssertTrue(choice.waitForExistence(timeout: QSApp.uiTimeout), "No quiz offer after saving. Labels: \(app.labelSnapshot().sorted())")
+        Thread.sleep(forTimeInterval: 0.8)
+        choice.tap()
+        XCTAssertTrue(choice.waitUntilGone(), "Quiz offer still up")
     }
 
     /// Saves the open Review Cards draft as a new set, for flows where the drafted card count is not fixed.
-    func saveDraftAsNewSet(_ id: String) {
+    func saveDraftAsNewSet(_ id: String, quiz: Bool = false) {
         XCTAssertTrue(saveCardsButton.waitForExistence(timeout: 5), "\(id): no Save Cards checkmark")
         saveCardsButton.tap()
         let bar = app.navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Save '")).firstMatch
@@ -187,6 +198,7 @@ extension QSTestCase {
         Thread.sleep(forTimeInterval: 0.8)
         note(id, "save sheet: \(bar.identifier)")
         bar.buttons["Save"].tap()
+        answerSavedSheet(quiz: quiz)
     }
 
     /// Long-presses the ready status card, opens Discard Draft and returns the confirmation alert.

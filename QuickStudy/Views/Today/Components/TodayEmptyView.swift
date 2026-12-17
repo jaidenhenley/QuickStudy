@@ -66,6 +66,12 @@ struct TodayEmptyView: View {
                                 .padding(.horizontal, Spacing.sm)
                         }
                         .appProminentButtonStyle(tint: Theme.primaryFill)
+
+                        Text("Extra practice won't change when cards come back.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
                     }
                 } else {
                     Text("Build your first set")
@@ -80,9 +86,10 @@ struct TodayEmptyView: View {
                         .padding(.horizontal)
 
                     Button {
+                        appState.opensNewSet = true
                         appState.selectedTab = .library
                     } label: {
-                        Text("Go to Library")
+                        Text("Make Your First Set")
                             .font(.headline)
                             .padding(.horizontal, Spacing.sm)
                     }

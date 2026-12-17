@@ -177,6 +177,7 @@ final class E2EScriptTests: QSTestCase {
         XCTAssertFalse(text(containing: "All caught up").exists, "Popped to All caught up")
     }
 
+    /// Seed demoData first: its saved sample has misses, which a fresh sample no longer ships with.
     func test_WS_8() {
         launch(.demoData)
         let weakest = button(beginningWith: "What is chlorophyll")
@@ -210,9 +211,9 @@ final class E2EScriptTests: QSTestCase {
         for label in ["day streak", "CARDS", "CORRECT", "ACCURACY"] {
             XCTAssertTrue(text(containing: label).exists, "Session Complete missing '\(label)'")
         }
-        let more = app.buttons["One more session"]
-        XCTAssertTrue(more.exists, "No One more session")
-        note("WS-9", "One more session hittable at rest: \(more.isHittable) frame \(more.frame)")
+        // The sample has five due cards, under the 20-card cap, so nothing is left to continue with.
+        XCTAssertFalse(app.buttons["One more session"].exists, "One more session offered although nothing is due")
+        XCTAssertTrue(app.buttons["Done"].firstMatch.isHittable, "Done not hittable at rest")
     }
 
     /// Needs the userSet seed: a saved, non-sample set, with onboarding done and release 1 seen.
@@ -229,145 +230,66 @@ final class E2EScriptTests: QSTestCase {
 
     // MARK: A
 
-    private enum OnboardingPage: String, CaseIterable {
-        case welcome = "Notes in."
-        case howItWorks = "How it works"
-        case aiIntro = "Private by default"
-        case camera = "Snap your notes"
-        case firstSource = "Let\u{2019}s make your first set"
-
-        static let straightApostrophe = "Let's make your first set"
-    }
+    private static let firstSourceTitle = "What are you studying?"
 
     private func currentOnboardingPage() -> String? {
-        let candidates: [(String, String)] = [
-            ("welcome", "Get Started"),
-            ("howItWorks", "How it works"),
-            ("camera", "Snap your notes"),
-            ("firstSource", "Let's make your first set"),
-            ("aiIntro", "Continue")
-        ]
-        for (name, label) in candidates {
-            if name == "aiIntro" {
-                if app.buttons["Continue"].exists, !app.staticTexts["How it works"].exists, !app.staticTexts["Let's make your first set"].exists { return name }
-            } else if app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch.exists || app.buttons[label].exists {
-                return name
-            }
-        }
-        return nil
+        if app.buttons["Get Started"].exists, app.buttons["Get Started"].isHittable { return "welcome" }
+        return app.staticTexts[Self.firstSourceTitle].exists ? "firstSource" : nil
     }
 
     private func advanceToFirstSource(_ id: String) {
-        for step in 1...6 {
-            if app.staticTexts["Let's make your first set"].waitForExistence(timeout: 1.5) { return }
-            if app.buttons["Get Started"].exists {
-                app.buttons["Get Started"].tap()
-            } else if app.buttons["Continue"].exists {
-                app.buttons["Continue"].tap()
-            } else if app.buttons["Maybe later"].exists {
-                app.buttons["Maybe later"].tap()
-            } else {
-                shot(id, "stuck-step\(step)")
-                XCTFail("\(id): no advance control on step \(step)")
-                return
-            }
-            Thread.sleep(forTimeInterval: 0.8)
-        }
+        XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 8), "\(id): no Get Started")
+        app.buttons["Get Started"].tap()
+        XCTAssertTrue(app.staticTexts[Self.firstSourceTitle].waitForExistence(timeout: 5), "\(id): first-source page not shown")
+        Thread.sleep(forTimeInterval: 0.8)
     }
 
     func test_A_1() {
         launch(.freshInstall)
-        var centers: [Double] = []
-        var pages: [String] = []
-        var lcDone = false
-        for step in 1...6 {
-            Thread.sleep(forTimeInterval: 1)
-            if let c = PageDots.activeDotCenter(in: app) { centers.append(c) }
-            let page = currentOnboardingPage() ?? "unknown"
-            pages.append(page)
-            shot("A-1", "page\(step)-\(page)")
-            let back = app.buttons["Back"]
-            note("A-1", "page \(step) \(page): dot x=\(centers.last.map { String(format: "%.1f", $0) } ?? "nil") back enabled=\(back.exists && back.isEnabled)")
-            if step == 1 { XCTAssertFalse(back.isEnabled, "Back enabled on page 1") }
-            if step >= 2 { XCTAssertTrue(back.exists && back.isEnabled, "Back missing on page \(step)") }
-            if step == 2, !lcDone {
-                app.lifecycleCheckpoint("A-1", in: self)
-                lcDone = true
-            }
-            if page == "firstSource" { break }
-            if app.buttons["Get Started"].exists { app.buttons["Get Started"].tap() }
-            else if app.buttons["Continue"].exists { app.buttons["Continue"].tap() }
-            else if app.buttons["Maybe later"].exists { app.buttons["Maybe later"].tap() }
-            else { XCTFail("A-1: no advance control on \(page)"); break }
-        }
-        note("A-1", "pages: \(pages), dot centres: \(centers)")
-        XCTAssertEqual(pages.last, "firstSource", "Did not reach first-source page: \(pages)")
-        XCTAssertEqual(pages.count, 5, "Expected 5 pages (camera undecided), saw \(pages)")
-        XCTAssertEqual(centers.count, pages.count, "Active dot not found on every page")
-        XCTAssertEqual(centers, centers.sorted(), "Dots do not track forward: \(centers)")
-        XCTAssertEqual(Set(centers.map { Int($0) }).count, centers.count, "Dot did not move on every page: \(centers)")
+        XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 8))
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertEqual(currentOnboardingPage(), "welcome")
+        XCTAssertFalse(app.buttons["Back"].isEnabled, "Back enabled on page 1")
+        let first = PageDots.activeDotCenter(in: app)
+        shot("A-1", "page1-welcome")
+        app.buttons["Get Started"].tap()
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertEqual(currentOnboardingPage(), "firstSource")
+        XCTAssertTrue(app.buttons["Back"].isEnabled, "Back missing on page 2")
+        let second = PageDots.activeDotCenter(in: app)
+        shot("A-1", "page2-firstSource")
+        app.lifecycleCheckpoint("A-1", in: self)
+        XCTAssertNotNil(first, "No active dot on page 1")
+        XCTAssertGreaterThan(second ?? 0, first ?? 0, "Dot did not move forward")
     }
 
     func test_A_2() {
         launch(.freshInstall)
         XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 8))
-        var forward: [Double] = []
-        func dot() -> Double { PageDots.activeDotCenter(in: app) ?? -1 }
-        forward.append(dot())
         app.swipeLeft()
         Thread.sleep(forTimeInterval: 1.2)
-        shot("A-2", "after-swipe-1")
-        forward.append(dot())
-        XCTAssertTrue(app.staticTexts["How it works"].exists, "Swipe did not reach How it works")
-        XCTAssertTrue(app.buttons["Back"].isEnabled, "Back disabled after swipe")
-        app.swipeLeft()
-        Thread.sleep(forTimeInterval: 1.2)
-        shot("A-2", "after-swipe-2")
-        forward.append(dot())
-        app.swipeRight()
-        Thread.sleep(forTimeInterval: 1.2)
-        shot("A-2", "after-swipe-back")
-        let afterSwipeBack = dot()
-        XCTAssertTrue(app.staticTexts["How it works"].exists, "Swipe back did not return to How it works")
+        shot("A-2", "after-swipe")
+        XCTAssertTrue(app.staticTexts[Self.firstSourceTitle].exists, "Swipe did not reach the first-source page")
         app.buttons["Back"].tap()
         Thread.sleep(forTimeInterval: 1.2)
         shot("A-2", "after-back-button")
-        let afterBack = dot()
-        XCTAssertTrue(app.buttons["Get Started"].exists, "Back did not return to welcome")
+        XCTAssertTrue(app.buttons["Get Started"].isHittable, "Back did not return to welcome")
         XCTAssertFalse(app.buttons["Back"].isEnabled, "Back still enabled on page 1")
-        note("A-2", "forward dots \(forward), after swipe back \(afterSwipeBack), after Back \(afterBack)")
-        XCTAssertEqual(forward, forward.sorted(), "Dots not in step on forward swipes")
-        XCTAssertEqual(Int(afterSwipeBack), Int(forward[1]), "Dot out of sync after swipe back")
-        XCTAssertEqual(Int(afterBack), Int(forward[0]), "Dot out of sync after Back")
     }
 
+    /// iOS asks for the camera when the scanner opens, so onboarding never does.
     func test_A_3() {
         launch(.freshInstall)
-        advanceOnboarding()
-        let later = app.buttons["Maybe later"]
-        XCTAssertTrue(later.waitForExistence(timeout: 6), "No camera page (camera already decided?)")
-        shot("A-3", "camera-page")
-        later.tap()
-        XCTAssertTrue(app.staticTexts["Let's make your first set"].waitForExistence(timeout: 5), "Maybe later did not advance")
-        shot("A-3", "later-advanced")
-        app.terminate()
-
-        launch(.freshInstall)
-        advanceOnboarding()
-        let allow = app.buttons["Allow camera access"]
-        XCTAssertTrue(allow.waitForExistence(timeout: 6), "No Allow camera access on second run")
-        allow.tap()
-        let handled = SystemAlerts.handle(.allow, timeout: 6)
-        note("A-3", "system alert handled: \(handled)")
-        shot("A-3", "after-allow-tap")
-        XCTAssertTrue(app.staticTexts["Let's make your first set"].waitForExistence(timeout: 8), "Allow did not advance (hang?)")
-        shot("A-3", "allow-advanced")
+        advanceToFirstSource("A-3")
+        shot("A-3", "first-source")
+        XCTAssertFalse(app.buttons["Allow camera access"].exists, "Camera pre-prompt is back")
+        XCTAssertFalse(SystemAlerts.springboard.alerts.firstMatch.exists, "System alert during onboarding")
     }
 
     private func firstSourceRun(_ id: String, option: String, name: String) {
         launch(.freshInstall)
         advanceToFirstSource(id)
-        XCTAssertTrue(app.staticTexts["Let's make your first set"].exists)
+        XCTAssertTrue(app.staticTexts[Self.firstSourceTitle].exists)
         shot(id, "\(name)-source-page")
         dump(id, "\(name)-source-page")
         let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", option)).firstMatch
@@ -384,12 +306,14 @@ final class E2EScriptTests: QSTestCase {
         firstSourceRun("A-4", option: "Paste text", name: "paste")
         XCTAssertTrue(app.navigationBars["Paste Text"].exists && app.textViews.firstMatch.exists, "Paste: no Paste Text sheet")
         app.terminate()
+        firstSourceRun("A-4", option: "Choose a photo", name: "photo")
+        app.terminate()
         firstSourceRun("A-4", option: "Drop in a PDF", name: "pdf")
         let pickerOpen = filesPicker.waitForExistence(timeout: 8)
         note("A-4", "pdf: Files picker visible=\(pickerOpen)")
         XCTAssertTrue(pickerOpen, "PDF: Files picker did not open")
         app.terminate()
-        firstSourceRun("A-4", option: "Try a demo set", name: "demo")
+        firstSourceRun("A-4", option: "Try a sample set", name: "demo")
         XCTAssertTrue(app.buttons["Start Session"].waitForExistence(timeout: 6) || text(containing: "TODAY'S SESSION").exists, "Demo: sample set not on Today")
         app.terminate()
         firstSourceRun("A-4", option: "Scan a page", name: "scan")
@@ -400,7 +324,8 @@ final class E2EScriptTests: QSTestCase {
         XCTAssertFalse(BlankScreenCheck.evaluate(app: app).isBlank, "Scan: blank after dismissing the alert")
     }
 
-    /// Paste the short note, draft it, save it, and expect the paywall afterwards.
+    /// Paste the short note, draft it, save it and quiz on it. The first paywall waits until the
+    /// results are closed, so it must not show after the save.
     func test_A_5() {
         launch(.freshInstall)
         advanceToFirstSource("A-5")
@@ -416,14 +341,18 @@ final class E2EScriptTests: QSTestCase {
         XCTAssertEqual(outcome, .ready, "First draft did not become ready")
         shot("A-5", "2-ready-card")
         tapReviewCard("A-5")
-        saveDraftAsNewSet("A-5")
-        Thread.sleep(forTimeInterval: 3)
-        shot("A-5", "3-after-save")
-        dump("A-5", "3-after-save")
-        let watch = watchFrames("A-5", "paywall", seconds: 3)
-        XCTAssertEqual(watch.blankFrames, 0)
-        let paywall = text(containing: "QuickStudy Pro").exists || app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Subscribe' OR label CONTAINS[c] 'free trial'")).firstMatch.exists
-        XCTAssertTrue(paywall, "Paywall did not present after the first set")
+        saveDraftAsNewSet("A-5", quiz: true)
+        Thread.sleep(forTimeInterval: 2)
+        shot("A-5", "3-quiz")
+        XCTAssertFalse(text(containing: "QuickStudy Pro").exists, "Paywall shown before the first quiz")
+        _ = finishQuiz("A-5", capture: false)
+        Thread.sleep(forTimeInterval: 2)
+        shot("A-5", "4-results")
+        dump("A-5", "4-results")
+        app.buttons["Done"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 4)
+        shot("A-5", "5-paywall")
+        XCTAssertTrue(text(containing: "QuickStudy Pro").exists, "Paywall did not follow the first finished quiz")
     }
 
     func test_A_6() {
@@ -434,16 +363,18 @@ final class E2EScriptTests: QSTestCase {
         XCTAssertTrue(app.buttons["Settings"].exists, "No gear (Settings)")
         XCTAssertFalse(app.buttons["Edit"].exists, "Edit button present")
         let pill = app.buttons.matching(NSPredicate(format: "label CONTAINS 'generations' OR label CONTAINS 'free'")).firstMatch
-        // By design: the generations pill is hidden on an empty Today, where "Go to Library" is the only action.
+        // By design: the generations pill is hidden on an empty Today, where "Make Your First Set" is the only action.
         XCTAssertFalse(pill.exists, "Generations pill shown on an empty Today. Labels: \(app.labelSnapshot().sorted())")
-        let cta = app.buttons["Go to Library"]
-        XCTAssertTrue(cta.exists && cta.isEnabled, "Go to Library missing or disabled")
+        let cta = app.buttons["Make Your First Set"]
+        XCTAssertTrue(cta.exists && cta.isEnabled, "Make Your First Set missing or disabled")
         let labels = app.labelSnapshot().map { $0.lowercased() }
         for apology in ["sorry", "unfortunately", "oops", "nothing here"] {
             XCTAssertFalse(labels.contains { $0.contains(apology) }, "Apologetic copy '\(apology)'")
         }
         app.lifecycleCheckpoint("A-6", in: self)
         shot("A-6", "after-lc")
+        cta.tap()
+        XCTAssertTrue(app.navigationBars["New Set"].waitForExistence(timeout: QSApp.uiTimeout), "Make Your First Set did not open New Set")
     }
 
     func test_A_7() {
@@ -463,7 +394,7 @@ final class E2EScriptTests: QSTestCase {
     func test_A_8() {
         launch(.freshInstall)
         advanceToFirstSource("A-8")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Try a demo set'")).firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'Try a sample set'")).firstMatch.tap()
         XCTAssertTrue(app.buttons["Start Session"].waitForExistence(timeout: 8))
         app.relaunchKeepingState()
         Thread.sleep(forTimeInterval: 4)

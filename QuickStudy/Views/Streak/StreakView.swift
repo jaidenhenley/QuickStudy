@@ -12,8 +12,8 @@ struct StreakView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var flameBadgeSize = 76
     @ScaledMetric(relativeTo: .subheadline) private var freezeIconSize = 32
 
-    private let weekdayLetters = StreakView.mondayFirst(Calendar.current.veryShortStandaloneWeekdaySymbols)
-    private let weekdayNames = StreakView.mondayFirst(Calendar.current.standaloneWeekdaySymbols)
+    private let weekdayLetters = StreakView.inWeekOrder(Calendar.current.veryShortStandaloneWeekdaySymbols)
+    private let weekdayNames = StreakView.inWeekOrder(Calendar.current.standaloneWeekdaySymbols)
 
     var body: some View {
         let summary = StreakCalculator.summary(
@@ -97,7 +97,9 @@ struct StreakView: View {
 
     private func subtitle(for summary: StreakSummary) -> String {
         if summary.current == 0 {
-            return String(localized: "Finish a session to start a streak.")
+            return summary.longest == 0
+                ? String(localized: "Finish a session to start a streak.")
+                : String(localized: "Your best is \(summary.longest) days. One session starts a new one.")
         }
         if summary.current >= summary.longest {
             return String(localized: "Longest yet")
@@ -118,7 +120,9 @@ struct StreakView: View {
             : String(localized: "\(summary.freezesAvailable) Streak Freezes ready")
     }
 
-    private static func mondayFirst(_ sundayFirst: [String]) -> [String] {
-        Array(sundayFirst.dropFirst()) + sundayFirst.prefix(1)
+    /// The week's states start on the calendar's own first weekday, which differs by region.
+    private static func inWeekOrder(_ sundayFirst: [String]) -> [String] {
+        let offset = Calendar.current.firstWeekday - 1
+        return Array(sundayFirst.dropFirst(offset)) + sundayFirst.prefix(offset)
     }
 }

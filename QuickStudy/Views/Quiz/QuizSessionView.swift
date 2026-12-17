@@ -18,6 +18,8 @@ struct QuizSessionView: View {
 
     @Environment(StudyViewModel.self) private var studyViewModel
     @Environment(SessionStore.self) private var sessionStore
+    @Environment(AppState.self) private var appState
+    @Environment(AnalyticsRecorder.self) private var analytics
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -36,9 +38,13 @@ struct QuizSessionView: View {
 
     var body: some View {
         Group {
-            if let summary = quizSessionViewModel.summary {
+            if quizSessionViewModel.phase == .finished, let summary = quizSessionViewModel.summary {
                 SessionCompleteView(
                     summary: summary,
+                    onRetry: {
+                        quizSessionViewModel.startRetry(study: studyViewModel)
+                        focusTarget = .question
+                    },
                     onAgain: {
                         quizSessionViewModel.startNextSession(study: studyViewModel)
                         focusTarget = .question
@@ -216,7 +222,7 @@ struct QuizSessionView: View {
                                 focusTarget = .question
                             } label: {
                                 HStack(spacing: Spacing.sm) {
-                                    Text("Next question")
+                                    Text(quizSessionViewModel.isLastQuestion ? String(localized: "See Results") : String(localized: "Next question"))
                                     Image(systemName: "chevron.right")
                                         .accessibilityHidden(true)
                                 }
@@ -269,7 +275,7 @@ struct QuizSessionView: View {
             case .answering:
                 focusTarget = .question
             case .finished:
-                break
+                noteFinishedSession()
             }
         }
         .onAppear {
@@ -278,7 +284,14 @@ struct QuizSessionView: View {
         }
         .onDisappear {
             quizSessionViewModel.recordPartialSessionIfNeeded(study: studyViewModel, sessions: sessionStore)
+            if quizSessionViewModel.finishedOwnSession { appState.noteOwnQuizFinished() }
         }
+    }
+
+    private func noteFinishedSession() {
+        guard !quizSessionViewModel.isRetrying, quizSessionViewModel.summary != nil else { return }
+        analytics.record(.sessionCompleted)
+        if quizSessionViewModel.finishedOwnSession { RatingPromptTracker().noteFinishedOwnSession() }
     }
 
     private func start() {

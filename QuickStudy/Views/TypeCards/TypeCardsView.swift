@@ -6,6 +6,8 @@
 import SwiftUI
 
 struct TypeCardsView: View {
+    let onSaved: ([UUID]) -> Void
+
     @Environment(StudyViewModel.self) private var studyViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -74,8 +76,10 @@ struct TypeCardsView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(viewModel.saveLabel) {
-                        studyViewModel.savedSets.insert(viewModel.makeSet(), at: 0)
+                        let set = viewModel.makeSet()
+                        studyViewModel.savedSets.insert(set, at: 0)
                         studyViewModel.saveSavedSets()
+                        onSaved(set.cards.map(\.id))
                         dismiss()
                     }
                     .disabled(!viewModel.canSave)

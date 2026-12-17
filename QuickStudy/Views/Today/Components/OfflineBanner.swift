@@ -6,6 +6,8 @@
 import SwiftUI
 
 struct OfflineBanner: View {
+    /// The next draft falls back to this iPhone's own model, so nothing is blocked.
+    let draftsOnDevice: Bool
     let canSwitchToOnDevice: Bool
     let onOpenSettings: () -> Void
 
@@ -24,14 +26,16 @@ struct OfflineBanner: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("You're offline. Card generation needs a connection.")
+                    Text(title)
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .multilineTextAlignment(.leading)
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.leading)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
                 }
 
                 Spacer(minLength: 0)
@@ -49,8 +53,15 @@ struct OfflineBanner: View {
         .accessibilityHint("Opens Settings")
     }
 
-    private var subtitle: String {
-        canSwitchToOnDevice
+    private var title: String {
+        draftsOnDevice
+            ? String(localized: "You're offline. Cards will be drafted on this iPhone.")
+            : String(localized: "You're offline. Card generation needs a connection.")
+    }
+
+    private var subtitle: String? {
+        guard !draftsOnDevice else { return nil }
+        return canSwitchToOnDevice
             ? String(localized: "Switch to On-Device in Settings to keep generating")
             : String(localized: "Generation will resume once you're back online")
     }

@@ -192,6 +192,8 @@ struct SettingsView: View {
                     Button("What's New") {
                         whatsNew = WhatsNewViewModel(note: ReleaseNotes.current)
                     }
+                    Link("Rate QuickStudy", destination: AppLinks.writeReviewURL)
+                    Link("Send Feedback", destination: AppLinks.supportURL)
                     Link("Privacy Policy", destination: LegalLinks.privacyPolicyURL)
                 }
                 .listRowBackground(Theme.chipFill)
@@ -200,7 +202,7 @@ struct SettingsView: View {
             .background(BackgroundView())
             .navigationTitle("Settings")
             .onAppear { viewModel.refreshCloudDrafting() }
-            .sheet(isPresented: $showPaywall) { PaywallView(surface: .settings) }
+            .paywallSheet(isPresented: $showPaywall, surface: .settings)
             .sheet(item: $whatsNew) { presented in
                 WhatsNewView()
                     .environment(presented)

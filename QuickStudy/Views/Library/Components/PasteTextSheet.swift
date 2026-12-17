@@ -48,6 +48,13 @@ struct PasteTextSheet: View {
                         .padding(Spacing.base)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
+
+                    PasteButton(payloadType: String.self) { strings in
+                        text = strings.joined(separator: "\n\n")
+                    }
+                    .buttonBorderShape(.capsule)
+                    .tint(Theme.primaryFill)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .padding(.horizontal, Spacing.base)

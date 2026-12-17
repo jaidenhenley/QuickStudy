@@ -15,6 +15,8 @@ class TodayViewModel {
         let question: String
         let missCount: Int
         let setID: UUID
+        /// How many cards the drill asks, this one included.
+        let drillCount: Int
     }
 
     struct UpNextEntry: Identifiable {
@@ -46,12 +48,13 @@ class TodayViewModel {
         func hash(into hasher: inout Hasher) { hasher.combine(id) }
     }
 
-    /// A normal session's worth of cards, so "Practice anyway" never hands the whole
-    /// library to the quiz unbounded.
-    static let practiceSessionSize = 20
+    private static let daysAwayBeforeWelcome = 3
 
     var streakCount: Int = 0
     var todayCardCount: Int = 0
+    /// Due cards left over once today's session is full.
+    var moreDueCount: Int = 0
+    var isReturning: Bool = false
     var estimatedMin: Int = 0
     var weakestCard: WeakestCardInfo? = nil
     var upNext: [UpNextEntry] = []
@@ -82,6 +85,17 @@ class TodayViewModel {
         }
     }
 
+    /// The line under the card count: a welcome after a break, or what is left once a
+    /// session is full.
+    var sessionNote: String? {
+        switch (isReturning, moreDueCount > 0) {
+        case (true, true): String(localized: "Welcome back. Start with \(todayCardCount) cards, the rest can wait.")
+        case (true, false): String(localized: "Welcome back. \(todayCardCount) cards are ready.")
+        case (false, true): String(localized: "\(moreDueCount) more are ready when you want them")
+        case (false, false): nil
+        }
+    }
+
     // MARK: - Routes
 
     func sessionRoute(study: StudyViewModel) -> QuizRoute {
@@ -90,9 +104,8 @@ class TodayViewModel {
     }
 
     func weakestRoute(study: StudyViewModel) -> QuizRoute? {
-        guard let weakest = weakestCard,
-              let set = study.savedSets.first(where: { $0.id == weakest.setID }) else { return nil }
-        return QuizRoute(cards: set.cards)
+        guard let weakest = weakestCard else { return nil }
+        return QuizRoute(cards: study.drillCards(startingWith: weakest.id))
     }
 
     // MARK: - Derived
@@ -131,8 +144,12 @@ class TodayViewModel {
             now: now,
             calendar: calendar
         ).current
-        computeTodaySession(from: sets, now: now, calendar: calendar)
-        computeWeakestCard(from: sets)
+        isReturning = studied.max().map {
+            let days = calendar.dateComponents([.day], from: $0, to: calendar.startOfDay(for: now)).day ?? 0
+            return days >= Self.daysAwayBeforeWelcome
+        } ?? false
+        computeTodaySession(from: studyViewModel, now: now, calendar: calendar)
+        computeWeakestCard(from: studyViewModel)
         computeUpNext(from: sets, now: now, calendar: calendar)
         computeSuggestion(from: sets)
     }
@@ -164,7 +181,7 @@ class TodayViewModel {
                     if $0.missCount != $1.missCount { return $0.missCount > $1.missCount }
                     return ($0.dueDate ?? .distantPast) < ($1.dueDate ?? .distantPast)
                 }
-                .prefix(Self.practiceSessionSize)
+                .prefix(StudyViewModel.sessionSize)
         )
     }
 
@@ -202,23 +219,28 @@ class TodayViewModel {
         return text
     }
 
-    private func computeTodaySession(from sets: [StudySet], now: Date, calendar: Calendar) {
-        let due = sets
-            .flatMap(\.cards)
-            .filter { $0.isDue(asOf: now, calendar: calendar) }
-        todayCardCount = due.count
-        estimatedMin = due.isEmpty ? 0 : max(1, Int(Double(due.count) * 0.5))
+    /// Half a minute a card.
+    static func estimatedMinutes(forCards count: Int) -> Int {
+        count == 0 ? 0 : max(1, count / 2)
+    }
 
-        sessionBreakdown = sets.compactMap { set in
-            let count = set.dueCount(asOf: now, calendar: calendar)
+    private func computeTodaySession(from study: StudyViewModel, now: Date, calendar: Calendar) {
+        let session = study.sessionCards(asOf: now, calendar: calendar)
+        todayCardCount = session.count
+        moreDueCount = study.dueCards(asOf: now, calendar: calendar).count - session.count
+        estimatedMin = Self.estimatedMinutes(forCards: session.count)
+
+        let sessionIDs = Set(session.map(\.id))
+        sessionBreakdown = study.savedSets.compactMap { set in
+            let count = set.cards.filter { sessionIDs.contains($0.id) }.count
             guard count > 0 else { return nil }
             return SessionSetCount(id: set.id, title: set.title, cardCount: count)
         }
         .sorted { $0.cardCount > $1.cardCount }
     }
 
-    private func computeWeakestCard(from sets: [StudySet]) {
-        let missed = sets.flatMap { set in
+    private func computeWeakestCard(from study: StudyViewModel) {
+        let missed = study.savedSets.flatMap { set in
             set.cards
                 .filter { $0.missCount > 0 }
                 .map { (card: $0, setID: set.id) }
@@ -231,7 +253,8 @@ class TodayViewModel {
             id: worst.card.id,
             question: worst.card.question,
             missCount: worst.card.missCount,
-            setID: worst.setID
+            setID: worst.setID,
+            drillCount: study.drillCards(startingWith: worst.card.id).count
         )
     }
 

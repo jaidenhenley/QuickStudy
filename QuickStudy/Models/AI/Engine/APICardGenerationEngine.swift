@@ -36,7 +36,7 @@ struct APICardGenerationEngine: CardGenerating {
                 sourceExcerpt: $0.sourceExcerpt ?? "",
                 explanation: $0.explanation ?? "",
                 distractors: DistractorRefiner.refine(
-                    $0.distractors ?? [], answer: $0.answer, source: text
+                    $0.distractors ?? [], answer: $0.answer, source: text, excerpt: $0.sourceExcerpt
                 )
             )
         }
@@ -55,7 +55,7 @@ struct APICardGenerationEngine: CardGenerating {
                     sourceExcerpt: $0.sourceExcerpt ?? "",
                     explanation: $0.explanation ?? "",
                     distractors: DistractorRefiner.refine(
-                        $0.distractors ?? [], answer: $0.answer, source: text
+                        $0.distractors ?? [], answer: $0.answer, source: text, excerpt: $0.sourceExcerpt
                     )
                 )
             }

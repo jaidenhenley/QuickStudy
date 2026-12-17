@@ -30,6 +30,8 @@ struct PaywallHeaderView: View {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Your free generations for this month are used up.")
                         .font(.body)
+                        // The store view proposes a tight height, which cut this sentence short.
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("They reset on \(GenerationAllowance.resetDate().formatted(.dateTime.month(.wide).day())).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -38,21 +40,22 @@ struct PaywallHeaderView: View {
             }
 
             VStack(alignment: .leading, spacing: Spacing.md) {
-                ForEach(Array(([
-                    (symbol: "brain", text: "Keeps drafting when Apple's daily limit runs out"),
-                    (symbol: "iphone", text: "Works on every iPhone"),
-                    (symbol: "doc.text", text: "Long PDFs and full chapters"),
-                    (symbol: "sparkles", text: "\(ProProduct.hostedMonthlyLimit) generations a month · long documents count as more")
-                ] as [(symbol: String, text: LocalizedStringKey)]).enumerated()), id: \.offset) { index, item in
-                    PaywallFeatureRow(symbol: item.symbol, text: item.text)
+                ForEach(Array(ProFeature.allCases.enumerated()), id: \.element) { index, feature in
+                    PaywallFeatureRow(feature: feature)
                         .appStagedReveal(2 + index, shown: appeared)
                 }
             }
             .padding(.top, Spacing.xs)
 
+            Text("Quizzes, typed cards and streaks are always free. Long documents count as more than one generation.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
             Text("Pro sends your scanned text to QuickStudy's server, where Anthropic's Claude generates cards and deletes the text within 30 days.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.horizontal, Spacing.lg)

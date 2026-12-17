@@ -19,6 +19,7 @@ final class ImportCoordinator {
         case photo
         case pdf
         case paste
+        case typeCards
     }
 
     enum Stage: Equatable {
@@ -87,6 +88,10 @@ final class ImportCoordinator {
     var showPaywall = false
     var showDraftingProgress = false
     var hasUnlimitedGenerations = false
+    var showSavedCards = false
+    var quizzesSavedCards = false
+    var quizRoute: TodayViewModel.QuizRoute? = nil
+    private(set) var savedCardIDs: [UUID] = []
     private(set) var stage: Stage = .idle
     private(set) var pageChoice: PageChoice? = nil
     private(set) var run: DraftingRun? = nil
@@ -103,6 +108,7 @@ final class ImportCoordinator {
     private var pendingConsentDecision: HostedConsent.Decision? = nil
     private var generationTask: Task<Void, Never>? = nil
     private var presentAfterProgress: ProgressHandoff? = nil
+    private var sourceBlockedByPaywall: ImportSource? = nil
 
     private enum ProgressHandoff {
         case review
@@ -140,10 +146,6 @@ final class ImportCoordinator {
     func openSourcePicker() {
         if isManualOnly {
             showTypeCards = true
-        } else if !canStartGeneration {
-            presentPaywall()
-        } else if hasWorkToReplace {
-            showReplaceDraftAlert = true
         } else {
             showSourcePicker = true
         }
@@ -152,10 +154,17 @@ final class ImportCoordinator {
     /// Presenting a sheet while another is dismissing drops the second one, so the
     /// picker records a choice and this runs once it has fully dismissed.
     func presentPendingSource() {
-        guard pendingSource != nil else { return }
+        guard let source = pendingSource else { return }
+        // Typed cards cost no generation and leave a waiting draft alone.
+        guard source != .typeCards else {
+            pendingSource = nil
+            showTypeCards = true
+            return
+        }
         guard canStartGeneration else {
             pendingSource = nil
             retrySource = nil
+            sourceBlockedByPaywall = source
             presentPaywall()
             return
         }
@@ -170,11 +179,7 @@ final class ImportCoordinator {
     func replacePendingDraft() {
         cancelGeneration()
         draftStore?.set(nil)
-        if pendingSource == nil {
-            showSourcePicker = true
-        } else {
-            presentPendingSource()
-        }
+        presentPendingSource()
     }
 
     func cancelReplaceDraft() {
@@ -183,6 +188,36 @@ final class ImportCoordinator {
 
     func presentPaywall() {
         showPaywall = true
+    }
+
+    /// Buying Pro to get past the limit picks up the import the limit stopped.
+    func resumeAfterUpgrade() {
+        hasUnlimitedGenerations = true
+        pendingSource = sourceBlockedByPaywall
+        sourceBlockedByPaywall = nil
+        presentPendingSource()
+    }
+
+    // MARK: - After saving
+
+    func noteSavedCards(_ ids: [UUID]) {
+        savedCardIDs = ids
+    }
+
+    func presentSavedCards() {
+        guard !savedCardIDs.isEmpty else { return }
+        showSavedCards = true
+    }
+
+    func startSavedCardsQuiz(study: StudyViewModel) {
+        defer {
+            savedCardIDs = []
+            quizzesSavedCards = false
+        }
+        guard quizzesSavedCards else { return }
+        let cards = savedCardIDs.prefix(StudyViewModel.sessionSize).compactMap { study.card(for: $0) }
+        guard !cards.isEmpty else { return }
+        quizRoute = TodayViewModel.QuizRoute(cards: cards)
     }
 
     func startScan() {
@@ -229,6 +264,8 @@ final class ImportCoordinator {
             showFileImporter = true
         case .paste:
             showPasteSheet = true
+        case .typeCards:
+            showTypeCards = true
         }
     }
 

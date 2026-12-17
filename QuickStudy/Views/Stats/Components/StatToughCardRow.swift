@@ -29,6 +29,10 @@ struct StatToughCardRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
         }
         .padding(Spacing.base)
         .appGlassCard(cornerRadius: AppRadius.lg)

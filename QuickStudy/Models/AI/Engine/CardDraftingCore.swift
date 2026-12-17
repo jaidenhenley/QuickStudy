@@ -211,7 +211,8 @@ struct CardDraftingCore {
             distractors: DistractorRefiner.refine(
                 model.distractors.map(\.text),
                 answer: answer,
-                source: chunk.map(\.text).joined(separator: " ")
+                source: chunk.map(\.text).joined(separator: " "),
+                excerpt: excerpt
             )
         )
     }
