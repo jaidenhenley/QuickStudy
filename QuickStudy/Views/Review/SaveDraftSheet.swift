@@ -29,9 +29,9 @@ struct SaveDraftSheet: View {
                                 .tag(SaveDraftViewModel.Destination.newSet)
                             Text("Add to Existing")
                                 .tag(SaveDraftViewModel.Destination.existingSet)
-                                .disabled(!viewModel.canAddToExisting)
                         }
                         .pickerStyle(.segmented)
+                        .disabled(!viewModel.canAddToExisting)
 
                         if !viewModel.canAddToExisting {
                             Text("You have no sets of your own to add these cards to yet.")

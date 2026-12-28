@@ -10,8 +10,8 @@ import Foundation
 import FoundationModels
 #endif
 
-// The app's only entry point to Private Cloud Compute, and the only place that checks
-// for iOS 27. Everything it returns is usable on iOS 26.
+// The app's only entry point to Private Cloud Compute. Everything it returns is usable
+// on iOS 26.
 enum PrivateCloud {
     static var status: PrivateCloudStatus {
         #if canImport(FoundationModels)

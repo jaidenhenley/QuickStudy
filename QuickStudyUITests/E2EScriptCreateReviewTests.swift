@@ -879,7 +879,7 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         XCTAssertFalse(reviewCardButton.exists, "Draft came back after relaunch")
     }
 
-    /// A ready draft is only replaced after the user confirms.
+    /// A ready draft is only replaced after the user confirms, and only once a new one is drafted.
     func test_C_9() {
         launch(.midDraft)
         openLibrary()
@@ -901,7 +901,7 @@ final class E2EScriptCreateReviewTests: QSTestCase {
         XCTAssertTrue(app.navigationBars["Paste Text"].waitForExistence(timeout: QSApp.uiTimeout), "Replace did not open the chosen source")
         app.navigationBars["Paste Text"].buttons["Close"].tap()
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertFalse(readyCard.exists, "Replace kept the old draft")
+        XCTAssertTrue(readyCard.exists, "Closing Paste Text after Replace lost the waiting draft")
     }
 
     /// Regenerate asks first when there are edits, then redrafts on this iPhone (no consent is recorded).

@@ -224,7 +224,7 @@ final class E2EScriptTests: QSTestCase {
         dump("WS-10", "launch")
         let labelled = BlankScreenCheck.evaluate(app: app)
         note("WS-10", labelled.summary)
-        XCTAssertTrue(text(containing: "rebuilt around studying").exists || text(containing: "What's New").exists, "What's New not shown")
+        XCTAssertTrue(text(containing: "first quiz faster").exists || text(containing: "What's New").exists, "What's New not shown")
         XCTAssertFalse(labelled.isBlank, "Blank What's New")
     }
 

@@ -16,6 +16,15 @@ struct CardDraftingCore {
     let skipped: SkippedSectionCounter
     let makeSession: (Instructions) -> LanguageModelSession
 
+    private static let wrongAnswerRules = """
+    - Build every wrong answer from terms that appear in the source sentences
+    - Each wrong answer must be false as an answer to the question, according to the source
+    - Match the length and sentence shape of the correct answer, so that length gives nothing away
+    - State each wrong answer plainly, as if it were true. Never say that it is wrong, and never
+      mention the correct answer or contrast with it
+    - Never state the correct answer in different words
+    """
+
     // Instructions outrank prompt content, so scanned text cannot steer generation.
     // This does not reduce tokens: a fresh session per chunk re-sends them either way.
     static let cardInstructions = Instructions("""
@@ -40,14 +49,13 @@ struct CardDraftingCore {
 
     ANSWER RULES:
     - Write answers in your own words, do not copy from the source
-    - Each answer must directly and completely resolve its question in as few sentences as needed
+    - Answer in one short sentence or phrase of at most 15 words that fully resolves the question
+    - Put background and reasons in the explanation, never in the answer
 
     WRONG ANSWER RULES:
     - Write exactly three wrong answers per card, one of each kind
     - A wrong answer must be defensible to someone who half-learned the material
-    - Build every wrong answer from terms that appear in the source sentences
-    - Match the length and sentence shape of the correct answer
-    - Never state the correct answer in different words
+    \(wrongAnswerRules)
 
     LANGUAGE:
     - Write every card in the language of the source sentences, even though these
@@ -71,7 +79,8 @@ struct CardDraftingCore {
         var firstFailure: Error?
         for chunk in chunks {
             do {
-                allCards += try await cards(for: chunk, languageRule: languageRule)
+                let drafted = try await cards(for: chunk, languageRule: languageRule)
+                allCards += try await refillingOptions(of: drafted, from: chunk, languageRule: languageRule)
             } catch let error as CardGenerationError {
                 // Only a failure the passage itself caused is skipped. A network, quota or
                 // cancellation error would fail every remaining section the same way.
@@ -105,25 +114,25 @@ struct CardDraftingCore {
 
         ANSWER RULES:
         - Write answers in your own words, do not copy from the source
-        - Each answer must directly and completely resolve its question
+        - Answer in one short sentence or phrase of at most 15 words that fully resolves the question
+        - Put background and reasons in the explanation, never in the answer
 
         WRONG ANSWER RULES:
         - Write exactly three wrong answers per card, one of each kind
-        - Build every wrong answer from terms that appear in the source sentences
-        - Match the length and sentence shape of the correct answer
-        - Never state the correct answer in different words
+        \(Self.wrongAnswerRules)
 
         Only use information explicitly in the source. If the source says little about
         \(topic), return fewer cards rather than inventing facts.
         """)
 
         let session = makeSession(instructions)
+        let languageRule = SourceLanguage.promptRule(for: text)
         let prompt = """
         SOURCE SENTENCES:
         \(Self.numbered(sentences))
 
         Create at most \(count) flashcards about "\(topic)".
-        \(SourceLanguage.promptRule(for: text))
+        \(languageRule)
         """
 
         do {
@@ -132,10 +141,11 @@ struct CardDraftingCore {
                 generating: AIFLashcardSetModel.self,
                 options: Self.options
             )
-            return response.content.cards
+            let drafted = response.content.cards
                 .prefix(count)
                 .compactMap { flashcard($0, in: sentences) }
-        } catch let error as LanguageModelSession.GenerationError {
+            return try await refillingOptions(of: drafted, from: sentences, languageRule: languageRule)
+        } catch {
             throw Self.mapped(error)
         }
     }
@@ -163,15 +173,79 @@ struct CardDraftingCore {
                 options: Self.options
             )
             return response.content.cards.compactMap { flashcard($0, in: chunk) }
-        } catch let error as LanguageModelSession.GenerationError {
-            if case .exceededContextWindowSize = error, depth < 2, chunk.count > 1 {
+        } catch {
+            let failure = Self.mapped(error)
+            if case .contextWindowExceeded? = failure as? CardGenerationError, depth < 2, chunk.count > 1 {
                 let middle = chunk.count / 2
                 return try await cards(for: Array(chunk[..<middle]), languageRule: languageRule, depth: depth + 1)
                      + (try await cards(for: Array(chunk[middle...]), languageRule: languageRule, depth: depth + 1))
             }
-            throw Self.mapped(error)
+            throw failure
         }
     }
+
+    /// Asks once more for the cards whose wrong answers were mostly filtered out. The quiz
+    /// otherwise borrows other cards' answers, which rarely fit the question.
+    private func refillingOptions(
+        of cards: [AIFlashcard],
+        from chunk: [IndexedSentence],
+        languageRule: String
+    ) async throws -> [AIFlashcard] {
+        let thin = cards.indices.filter { cards[$0].distractors.count < DistractorRefiner.optionCount }
+        guard !thin.isEmpty else { return cards }
+
+        let questions = thin.enumerated().map { offset, index in
+            """
+            \(offset + 1). Question: \(cards[index].question)
+            Correct answer: \(cards[index].answer)
+            """
+        }
+        let prompt = """
+        SOURCE SENTENCES:
+        \(Self.numbered(chunk))
+
+        QUESTIONS:
+        \(questions.joined(separator: "\n"))
+
+        Write four new wrong answers for each question.
+        \(languageRule)
+        """
+
+        let sets: [AIWrongAnswersModel]
+        do {
+            sets = try await makeSession(Self.refillInstructions).respond(
+                to: prompt,
+                generating: AIWrongAnswerSetsModel.self,
+                options: Self.options
+            ).content.questions
+        } catch {
+            // The cards are good without the extra options, so only a cancelled draft stops here.
+            try Task.checkCancellation()
+            return cards
+        }
+
+        let source = chunk.map(\.text).joined(separator: " ")
+        var refilled = cards
+        for set in sets where thin.indices.contains(set.questionNumber - 1) {
+            let index = thin[set.questionNumber - 1]
+            let card = refilled[index]
+            refilled[index].distractors = DistractorRefiner.refine(
+                card.distractors + set.wrongAnswers,
+                answer: card.answer,
+                source: source,
+                excerpt: card.sourceExcerpt
+            )
+        }
+        return refilled
+    }
+
+    private static let refillInstructions = Instructions("""
+    You write wrong answers for multiple-choice questions. Each question comes with its correct answer.
+
+    WRONG ANSWER RULES:
+    \(wrongAnswerRules)
+    - The four wrong answers to a question must differ from each other in meaning
+    """)
 
     /// Numbering restarts at 1 per chunk. Global numbering asked the model for values
     /// like "sentence 214", which it gets wrong far more often than "sentence 4".
@@ -181,14 +255,27 @@ struct CardDraftingCore {
             .joined(separator: "\n")
     }
 
-    // Only the cases confirmed on this SDK are matched by name. A case name that does
-    // not exist is a build failure, not a runtime fallthrough.
-    private static func mapped(_ error: LanguageModelSession.GenerationError) -> CardGenerationError {
+    /// iOS 26 reports a failed request as `LanguageModelSession.GenerationError`; iOS 27
+    /// as `LanguageModelError` or `GeneratedContent.ParsingError`. Anything else, such as a
+    /// Private Cloud Compute network or quota error, is not the passage's fault and is
+    /// returned unchanged, so it ends the draft instead of being skipped section by section.
+    static func mapped(_ error: Error) -> Error {
+        if let error = error as? LanguageModelSession.GenerationError {
+            switch error {
+            case .exceededContextWindowSize: return CardGenerationError.contextWindowExceeded
+            case .guardrailViolation: return CardGenerationError.guardrailViolation
+            case .unsupportedLanguageOrLocale: return CardGenerationError.unsupportedLanguage
+            default: return CardGenerationError.generationFailed
+            }
+        }
+        guard #available(iOS 27, *) else { return error }
+        if error is GeneratedContent.ParsingError { return CardGenerationError.generationFailed }
+        guard let error = error as? LanguageModelError else { return error }
         switch error {
-        case .exceededContextWindowSize: return .contextWindowExceeded
-        case .guardrailViolation: return .guardrailViolation
-        case .unsupportedLanguageOrLocale: return .unsupportedLanguage
-        default: return .generationFailed
+        case .contextSizeExceeded: return CardGenerationError.contextWindowExceeded
+        case .guardrailViolation: return CardGenerationError.guardrailViolation
+        case .unsupportedLanguageOrLocale: return CardGenerationError.unsupportedLanguage
+        default: return CardGenerationError.generationFailed
         }
     }
 
@@ -241,7 +328,7 @@ private struct AIDistractorModel: Codable {
     @Guide(description: "How this option is wrong. commonConfusion swaps in a different term from the source that learners mix up with the right one. relatedTerm is another item of the same kind from the source (another group, date, number, or term) that is not the answer to this question — clearly wrong to someone who knows the material, never a second correct answer. wrongDetail keeps the right shape and changes one name, number, or step.")
     let kind: DistractorKind
 
-    @Guide(description: "The wrong answer itself. It must read like a real answer to the question, use terms that appear in the source sentences, and be the same kind of thing and the same grammatical form as the correct answer: if the answer is a short phrase, this is a short phrase, not a sentence; if the answer is a number or percentage, this is a different number or percentage. Never state the correct answer in different words.")
+    @Guide(description: "The wrong answer itself. It must read like a real answer to the question, use terms that appear in the source sentences, and be the same kind of thing and the same grammatical form as the correct answer, about as long as it: if the answer is a short phrase, this is a short phrase, not a sentence; if the answer is a number or percentage, this is a different number or percentage. Stated plainly as if it were true, without saying that it is wrong. Never state the correct answer in different words.")
     let text: String
 }
 
@@ -250,7 +337,7 @@ private struct AIFlashcardModel: Codable {
     @Guide(description: "A clear, concise study question that tests recall of a single concept. Do not include the answer in the question. Avoid yes/no questions.")
     let question: String
 
-    @Guide(description: "A concise answer in 1-2 sentences. Synthesize the key point in your own words. Do not copy sentences from the source material.")
+    @Guide(description: "The answer in one short sentence or phrase, at most 15 words, in your own words. No second sentence and no background; those belong in the explanation.")
     let answer: String
 
     @Guide(description: "The number of the single SOURCE SENTENCE this card is based on. Use only a number shown in the numbered list.")
@@ -261,6 +348,21 @@ private struct AIFlashcardModel: Codable {
 
     @Guide(description: "Exactly three wrong answers, one commonConfusion, one relatedTerm, and one wrongDetail. No filler like 'None of the above'.", .count(3))
     let distractors: [AIDistractorModel]
+}
+
+@Generable
+private struct AIWrongAnswersModel: Codable {
+    @Guide(description: "The number of the question in the QUESTIONS list.")
+    let questionNumber: Int
+
+    @Guide(description: "Four different wrong answers, each about as long as the correct answer and in the same grammatical form, stated plainly as if it were true.", .count(4))
+    let wrongAnswers: [String]
+}
+
+@Generable
+private struct AIWrongAnswerSetsModel: Codable {
+    @Guide(description: "One entry for every question in the QUESTIONS list, in the same order.")
+    let questions: [AIWrongAnswersModel]
 }
 
 @Generable

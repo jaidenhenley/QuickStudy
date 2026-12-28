@@ -85,6 +85,50 @@ struct DistractorRefinerTests {
         #expect(kept == ["The cycle takes place in the root cells."])
     }
 
+    @Test(arguments: [
+        ("The core is made of rock, which is incorrect because it includes liquid metal.", "The core is mostly iron and nickel."),
+        ("Plates sink beneath each other at divergent boundaries, which is a misrepresentation.", "Plates move apart at divergent boundaries."),
+        ("大名は一年おきに京都に住んだと誤解されることがある。", "大名は一年おきに江戸に住みました。"),
+    ])
+    func optionsThatSayTheyAreWrongAreRejected(candidate: String, answer: String) {
+        #expect(DistractorRefiner.refine([candidate], answer: answer, source: nil).isEmpty)
+    }
+
+    @Test func aWordTheAnswerUsesItselfIsNotAGiveaway() {
+        let candidate = "A misconception is a belief that sounds true but is false."
+        let kept = DistractorRefiner.refine(
+            [candidate], answer: "A misconception is a belief that turns out to be false.", source: nil
+        )
+        #expect(kept == [candidate])
+    }
+
+    @Test(arguments: [
+        // The answer inside a longer sentence.
+        ("The lithosphere is involved in transform boundaries, where plates slide past each other horizontally.",
+         "Plates slide past each other horizontally."),
+        // Part of the answer, so still true.
+        ("A learned response fades.", "A learned response fades because the reinforcement stops."),
+    ])
+    func optionsThatAreStillCorrectAreRejected(candidate: String, answer: String) {
+        #expect(DistractorRefiner.refine([candidate], answer: answer, source: nil).isEmpty)
+    }
+
+    @Test func anOptionThatChangesAFewWordsIsKept() {
+        let candidate = "The reaction yields only water and no salt."
+        let kept = DistractorRefiner.refine([candidate], answer: "The reaction produces water and a salt.", source: nil)
+        #expect(kept == [candidate])
+    }
+
+    @Test func theCardsOwnSourceSentenceIsRejected() {
+        let kept = DistractorRefiner.refine(
+            [Self.waterExcerpt],
+            answer: "Most evaporation takes place over the seas.",
+            source: Self.waterSource,
+            excerpt: Self.waterExcerpt
+        )
+        #expect(kept.isEmpty)
+    }
+
     @Test func backfillSkipsAnswersOfADifferentKind() {
         let kept = DistractorRefiner.backfill(
             ["a severe fiscal crisis", "the nobility and clergy", "about 3 percent"],

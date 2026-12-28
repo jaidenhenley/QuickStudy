@@ -63,7 +63,7 @@ struct TodayView: View {
                     if !dynamicTypeSize.isAccessibilitySize {
                         Spacer()
                     }
-                    if todayViewModel.streakCount > 0 {
+                    if todayViewModel.showsStreakLink {
                         NavigationLink {
                             StreakView()
                         } label: {

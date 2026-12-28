@@ -3038,6 +3038,246 @@
         }
       }
     },
+    "%lld cards · %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld min"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "card"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cards"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld min"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "carte"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cartes"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cartes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld Min."
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Karte"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "Karten"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld分"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "枚"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld분"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "장"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld min"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cartão"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cartões"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "cartões"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld min"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjeta"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjetas"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjetas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@cards@ · %2$lld min"
+          },
+          "substitutions" : {
+            "cards" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjeta"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjetas"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "tarjetas"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld cards, %lld minutes" : {
       "localizations" : {
         "en" : {
@@ -7065,6 +7305,52 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "A fairer schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein fairerer Lernplan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un planning plus juste"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un calendario más justo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un calendario más justo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um cronograma mais justo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "より適切な復習スケジュール"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더 공정한 복습 일정"
           }
         }
       }
@@ -11446,6 +11732,98 @@
         }
       }
     },
+    "Discard Cards" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les cartes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten verwerfen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを破棄"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 폐기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar cartões"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar tarjetas"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar tarjetas"
+          }
+        }
+      }
+    },
+    "Discard Cards?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les cartes ?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karten verwerfen?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを破棄しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드를 폐기할까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar os cartões?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descartar tarjetas?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descartar tarjetas?"
+          }
+        }
+      }
+    },
     "Discard Draft" : {
       "localizations" : {
         "fr" : {
@@ -12622,52 +13000,6 @@
         }
       }
     },
-    "Drafts are kept" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les brouillons sont conservés"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entwürfe bleiben erhalten"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "作成したカードはすべて保持"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초안은 그대로 유지돼요"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rascunhos são mantidos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los borradores se conservan"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los borradores se conservan"
-          }
-        }
-      }
-    },
     "Drafts may run on Apple's Private Cloud Compute or on QuickStudy's server. The server sends your text to Anthropic's Claude, which deletes it within 30 days. Turn this off to keep every draft on this iPhone." : {
       "localizations" : {
         "fr" : {
@@ -13010,52 +13342,6 @@
         }
       }
     },
-    "Each card links back to the page and passage it came from." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque carte renvoie à la page et au passage d’où elle vient."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jede Karte verweist auf die Seite und Textstelle, aus der sie stammt."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "各カードから、作成元のページと該当箇所を確認できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "각 카드는 원래 있던 페이지와 해당 부분으로 연결돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada cartão leva de volta à página e ao trecho de onde veio."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada tarjeta enlaza con la página y el pasaje de donde salió."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada tarjeta enlaza con la página y el pasaje de donde salió."
-          }
-        }
-      }
-    },
     "Edit Text" : {
       "localizations" : {
         "fr" : {
@@ -13194,52 +13480,6 @@
         }
       }
     },
-    "Every answer explains why it's right. Missed cards come back tomorrow." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque réponse explique pourquoi elle est juste. Les cartes ratées reviennent demain."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jede Antwort erklärt, warum sie richtig ist. Falsch beantwortete Karten kommen morgen wieder."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべての答えに、正解の理由が付きます。間違えたカードは翌日また出題されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "모든 답에 왜 정답인지 설명이 있어요. 틀린 카드는 내일 다시 나와요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toda resposta explica por que está certa. Os cartões que você errar voltam amanhã."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada respuesta explica por qué es correcta. Las tarjetas falladas vuelven mañana."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada respuesta explica por qué es correcta. Las tarjetas falladas vuelven mañana."
-          }
-        }
-      }
-    },
     "Expanded" : {
       "localizations" : {
         "fr" : {
@@ -13328,6 +13568,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "API externa"
+          }
+        }
+      }
+    },
+    "Extra practice no longer pushes cards further away, and every card you miss comes back tomorrow." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliches Üben schiebt Karten nicht mehr weiter nach hinten, und jede falsch beantwortete Karte kommt morgen wieder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T’entraîner davantage ne repousse plus tes cartes, et chaque carte ratée revient demain."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La práctica extra ya no aplaza tus tarjetas, y cada tarjeta que fallas vuelve mañana."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La práctica extra ya no aplaza tus tarjetas, y cada tarjeta que fallas vuelve mañana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Praticar a mais não adia mais a volta dos cartões, e todo cartão que você errar volta amanhã."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加で練習しても次の復習日は先に延びなくなりました。間違えたカードは必ず翌日にまた出題されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이제 추가로 연습해도 다음 복습일이 더 미뤄지지 않고, 틀린 카드는 모두 내일 다시 나와요."
           }
         }
       }
@@ -13788,6 +14074,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Termina una sesión para empezar una racha."
+          }
+        }
+      }
+    },
+    "Fix what you miss" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Fehlern lernen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrige tes erreurs"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrige lo que fallas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrige lo que fallas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrija o que errar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間違いを克服"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "틀린 문제 다시 잡기"
           }
         }
       }
@@ -14580,6 +14912,52 @@
         }
       }
     },
+    "Get from your notes to your first quiz faster, and fix what you miss." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm schneller von deinen Notizen zum ersten Quiz und arbeite gezielt an deinen Fehlern."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passe plus vite de tes notes à ton premier quiz et retravaille ce que tu rates."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasa más rápido de tus apuntes a tu primer quiz y corrige lo que fallas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasa más rápido de tus apuntes a tu primer quiz y corrige lo que fallas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vá mais rápido das suas anotações ao primeiro quiz e corrija o que errar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ノートから最初のクイズまでがもっと速く。間違えたところもすぐに復習できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "노트에서 첫 퀴즈까지 더 빠르게, 틀린 문제는 바로 다시 풀어요."
+          }
+        }
+      }
+    },
     "Get Started" : {
       "localizations" : {
         "fr" : {
@@ -15086,52 +15464,6 @@
         }
       }
     },
-    "Know why" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comprendre pourquoi"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wissen, warum"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "理由がわかる"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이유까지 알기"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saiba por quê"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entiende por qué"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entiende por qué"
-          }
-        }
-      }
-    },
     "Later" : {
       "localizations" : {
         "es-419" : {
@@ -15266,52 +15598,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biblioteca"
-          }
-        }
-      }
-    },
-    "Linked to your notes" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lié à tes notes"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit deinen Notizen verknüpft"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ノートとリンク"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "노트와 연결"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligados às suas anotações"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vinculado a tus apuntes"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vinculado a tus apuntes"
           }
         }
       }
@@ -17810,52 +18096,6 @@
         }
       }
     },
-    "One session a day" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une session par jour"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Einheit pro Tag"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1日1セッション"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하루 한 세션"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma sessão por dia"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una sesión al día"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una sesión al día"
-          }
-        }
-      }
-    },
     "OpenAI" : {
       "shouldTranslate" : false
     },
@@ -19765,52 +20005,6 @@
         }
       }
     },
-    "QuickStudy has been rebuilt around studying every day." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudy a été repensé pour que tu étudies chaque jour."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudy wurde komplett neu rund ums tägliche Lernen aufgebaut."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudyは、毎日の学習を中心に生まれ変わりました。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudy가 매일 공부하는 습관에 맞춰 새롭게 바뀌었어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O QuickStudy foi reconstruído para você estudar todos os dias."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudy se rediseñó en torno a estudiar todos los días."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QuickStudy se ha rediseñado en torno a estudiar todos los días."
-          }
-        }
-      }
-    },
     "QuickStudy is still drafting %@. Starting a new set will cancel it." : {
       "localizations" : {
         "fr" : {
@@ -19945,6 +20139,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fazer o quiz agora"
+          }
+        }
+      }
+    },
+    "Quiz yourself right away" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofort quizzen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un quiz tout de suite"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponte a prueba al momento"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponte a prueba al momento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faça um quiz na hora"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すぐにクイズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바로 퀴즈 풀기"
           }
         }
       }
@@ -20895,6 +21135,52 @@
         }
       }
     },
+    "Retry missed cards after a quiz, or drill them from Today or Stats." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhole falsche Karten nach dem Quiz oder übe sie über „Heute“ oder „Statistik“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refais tes cartes ratées après un quiz, ou entraîne-toi dessus depuis Aujourd’hui ou Statistiques."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintenta las tarjetas falladas al terminar un quiz o practícalas desde Hoy o Estadísticas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintenta las tarjetas falladas al terminar un quiz o practícalas desde Hoy o Estadísticas."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refaça os cartões errados depois de um quiz ou treine-os em Hoje ou Estatísticas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイズが終わったら、間違えたカードをもう一度。「今日」や「統計」からも練習できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "퀴즈가 끝나면 틀린 카드를 다시 풀거나, 오늘 화면이나 통계에서 집중 연습해요."
+          }
+        }
+      }
+    },
     "Retry · %lld of %lld" : {
       "localizations" : {
         "en" : {
@@ -21133,6 +21419,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisar tarjetas"
+          }
+        }
+      }
+    },
+    "Save a set, then tap Quiz Me Now while your notes are still fresh." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere ein Set und tippe auf „Jetzt quizzen“, solange deine Notizen noch frisch sind."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre un paquet, puis touche « Lancer le quiz » tant que tes notes sont encore fraîches."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un conjunto y toca «Hacer el quiz ahora» mientras tienes los apuntes frescos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un conjunto y toca “Hacer el quiz ahora” mientras tienes los apuntes frescos."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve um conjunto e toque em “Fazer o quiz agora” enquanto as anotações ainda estão frescas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セットを保存したら、覚えているうちに「今すぐクイズ」をタップ。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세트를 저장하고, 노트 내용이 생생할 때 ‘지금 퀴즈 풀기’를 탭하세요."
+          }
+        }
+      }
+    },
+    "Smarter Streak Freezes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klügerer Serienschutz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des gels de série plus malins"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congelaciones de racha más inteligentes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congelaciones de racha más inteligentes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Congelamentos de sequência mais inteligentes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続記録フリーズを改善"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더 똑똑해진 연속 학습 보호권"
           }
         }
       }
@@ -22491,52 +22869,6 @@
         }
       }
     },
-    "Session results, streaks, and a freeze for every full study week." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résultats de session, séries et un gel pour chaque semaine d’étude complète."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ergebnisse jeder Einheit, Serien und ein Serienschutz für jede volle Lernwoche."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "セッションの結果、連続記録、そして1週間すべて学習するごとにもらえるフリーズ。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "세션 결과, 연속 학습, 그리고 일주일 내내 학습할 때마다 받는 보호권."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados da sessão, sequências e um congelamento a cada semana completa de estudo."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados de sesiones, rachas y una congelación por cada semana completa de estudio."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resultados de sesiones, rachas y una congelación por cada semana completa de estudio."
-          }
-        }
-      }
-    },
     "Session · %lld of %lld" : {
       "localizations" : {
         "en" : {
@@ -23837,52 +24169,6 @@
         }
       }
     },
-    "Streaks and Streak Freezes" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Séries et gels de série"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Serien und Serienschutz"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連続記録と連続記録フリーズ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연속 학습과 연속 학습 보호권"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sequências e Congelamentos de sequência"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rachas y congelaciones de racha"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rachas y congelaciones de racha"
-          }
-        }
-      }
-    },
     "Study" : {
       "localizations" : {
         "fr" : {
@@ -24021,52 +24307,6 @@
         }
       }
     },
-    "Swipe to remove. No more approving every card." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Balaie pour retirer. Fini d’approuver chaque carte."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Entfernen wischen. Kein Freigeben jeder einzelnen Karte mehr."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "スワイプで削除。1枚ずつ承認する必要はもうありません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "밀어서 제거하세요. 이제 카드를 하나하나 승인하지 않아도 돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deslize para remover. Chega de aprovar cartão por cartão."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desliza para quitar. Ya no tienes que aprobar cada tarjeta."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desliza para quitar. Ya no tienes que aprobar cada tarjeta."
-          }
-        }
-      }
-    },
     "Switch to On-Device in Settings to keep generating" : {
       "localizations" : {
         "fr" : {
@@ -24109,6 +24349,144 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambia a “En el dispositivo” en Ajustes para seguir generando"
+          }
+        }
+      }
+    },
+    "The cards you typed won't be saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les cartes que tu as saisies ne seront pas enregistrées."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die von dir eingegebenen Karten werden nicht gesichert."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力したカードは保存されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력한 카드는 저장되지 않아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os cartões que você digitou não serão salvos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las tarjetas que escribiste no se guardarán."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las tarjetas que has escrito no se guardarán."
+          }
+        }
+      }
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用規約"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이용 약관"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termos de Uso"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos de uso"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones de uso"
+          }
+        }
+      }
+    },
+    "They're only used when they can save your streak." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er wird nur genutzt, wenn er deine Serie retten kann."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils ne servent que s’ils peuvent sauver ta série."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se usan cuando pueden salvar tu racha."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se usan cuando pueden salvar tu racha."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eles só são usados quando podem salvar sua sequência."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連続記録を守れるときだけ使われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연속 학습을 지킬 수 있을 때만 사용돼요."
           }
         }
       }
@@ -26615,52 +26993,6 @@
         }
       }
     },
-    "Today shows only the cards that are due, plus your weakest card." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aujourd’hui n’affiche que les cartes à réviser, plus ta carte la plus faible."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Heute“ zeigt nur die fälligen Karten und deine schwächste Karte."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「今日」には、復習予定のカードと、いちばん苦手なカードだけが表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘 화면에는 복습할 카드와 가장 취약한 카드만 표시돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A aba Hoje mostra apenas os cartões pendentes, além do seu cartão mais fraco."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoy solo muestra las tarjetas pendientes, más tu tarjeta más débil."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoy solo muestra las tarjetas pendientes, más tu tarjeta más débil."
-          }
-        }
-      }
-    },
     "Tomorrow" : {
       "localizations" : {
         "fr" : {
@@ -27229,6 +27561,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribir tarjetas"
+          }
+        }
+      }
+    },
+    "Type Cards is now in New Set, and it's always free." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Karten eingeben“ findest du jetzt unter „Neues Set“, und es ist immer kostenlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Saisir des cartes » se trouve maintenant dans « Nouveau paquet », et c’est toujours gratuit."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Escribir tarjetas» ahora está en «Nuevo conjunto», y siempre es gratis."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Escribir tarjetas” ahora está en “Nuevo conjunto”, y siempre es gratis."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Digitar cartões” agora fica em “Novo conjunto”, e é sempre grátis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「カードを入力」を「新規セット」に追加しました。いつでも無料です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘카드 직접 입력’이 ‘새 세트’에 추가됐고, 언제나 무료예요."
+          }
+        }
+      }
+    },
+    "Type your own cards" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Karten eingeben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisis tes propres cartes"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe tus propias tarjetas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribe tus propias tarjetas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite seus próprios cartões"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分でカードを入力"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 카드 직접 입력"
           }
         }
       }
@@ -31287,52 +31711,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "cards · %lld min" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cartes · %lld min"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karten · %lld Min."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "枚 · %lld分"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "장 · %lld분"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cartões · %lld min"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tarjetas · %lld min"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "tarjetas · %lld min"
           }
         }
       }

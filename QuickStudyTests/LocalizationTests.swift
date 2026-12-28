@@ -136,6 +136,8 @@ struct LocalizedCopyTests {
         #expect(String(localized: "\(1) cards from \("Notes")") == "1 card from Notes")
         #expect(String(localized: "\(2) cards drafted from \(3) pages") == "2 cards drafted from 3 pages")
         #expect(String(localized: "Drill \(1) missed cards") == "Drill 1 missed card")
+        #expect(String(localized: "\(1) cards · \(2) min") == "card · 2 min")
+        #expect(String(localized: "\(4) cards · \(2) min") == "cards · 2 min")
     }
 
     @Test func spanishPluralsFollowTheCount() throws {

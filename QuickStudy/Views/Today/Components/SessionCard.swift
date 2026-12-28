@@ -32,7 +32,7 @@ struct SessionCard: View {
                 Text("\(todayViewModel.todayCardCount)")
                     .font(.system(size: 72, weight: .bold))
                     .foregroundStyle(Theme.onPrimary)
-                Text("cards · \(todayViewModel.estimatedMin) min")
+                Text("\(todayViewModel.todayCardCount) cards · \(todayViewModel.estimatedMin) min")
                     .font(.title3)
                     .foregroundStyle(Theme.onPrimary.opacity(0.9))
             }

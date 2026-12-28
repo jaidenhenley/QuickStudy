@@ -21,14 +21,12 @@ struct PaywallView: View {
         SubscriptionStoreView(productIDs: ProProduct.identifiers) {
             PaywallHeaderView(surface: surface)
         }
-        .subscriptionStoreControlStyle(.compactPicker, placement: .bottomBar)
+        .modifier(PaywallPlanPickerModifier())
         .subscriptionStoreButtonLabel(.multiline)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .redeemCode)
-        // Required by App Store Guideline 3.1.2 — SubscriptionStoreView renders
-        // these as visible, tappable links itself once destinations are set.
-        .subscriptionStorePolicyDestination(url: LegalLinks.termsOfUseURL, for: .termsOfService)
-        .subscriptionStorePolicyDestination(url: LegalLinks.privacyPolicyURL, for: .privacyPolicy)
+        // PaywallLegalLinks shows them instead.
+        .storeButton(.hidden, for: .policies)
         .onInAppPurchaseStart { _ in
             analytics.record(.purchaseInitiated)
         }

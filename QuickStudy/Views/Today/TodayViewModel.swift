@@ -51,6 +51,7 @@ class TodayViewModel {
     private static let daysAwayBeforeWelcome = 3
 
     var streakCount: Int = 0
+    var showsStreakLink = false
     var todayCardCount: Int = 0
     /// Due cards left over once today's session is full.
     var moreDueCount: Int = 0
@@ -138,12 +139,14 @@ class TodayViewModel {
         )
         if frozen != StreakStore.frozenDays { StreakStore.setFrozenDays(frozen) }
 
-        streakCount = StreakCalculator.summary(
+        let streak = StreakCalculator.summary(
             studiedDays: studied,
             frozenDays: frozen,
             now: now,
             calendar: calendar
-        ).current
+        )
+        streakCount = streak.current
+        showsStreakLink = streak.longest > 0
         isReturning = studied.max().map {
             let days = calendar.dateComponents([.day], from: $0, to: calendar.startOfDay(for: now)).day ?? 0
             return days >= Self.daysAwayBeforeWelcome

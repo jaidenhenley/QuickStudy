@@ -66,17 +66,19 @@ enum PromptBuilder {
     - Only use information explicitly stated in the source material
     - No outside knowledge
     - Each question should test one concept
-    - Answers must be short and directly supported by the text
+    - Answers are one short sentence or phrase of at most 15 words, directly supported by the
+      text. Background and reasons belong in the explanation
     - sourceExcerpt must be copied VERBATIM from the source — the exact sentence the
       card is based on, so it can be located in the original document
     - explanation is one or two sentences saying why the answer is correct, written
       for a learner who just got it wrong
     - distractors are exactly 3 wrong answers for this question, one of each kind: one that
       swaps in a different term from the source that learners confuse with the right one,
-      one that states something the source supports but that does not answer this question,
+      one that names another item of the same kind from the source that is not the answer,
       and one that keeps the right shape while changing a single name, number, or step.
       Each must use terminology from the source material and match the length and sentence
-      shape of the correct answer. Never restate the correct answer. No filler like
-      "None of the above"
+      shape of the correct answer, and must be false as an answer to the question. State each
+      one plainly, without saying that it is wrong. Never restate the correct answer. No filler
+      like "None of the above"
     """
 }

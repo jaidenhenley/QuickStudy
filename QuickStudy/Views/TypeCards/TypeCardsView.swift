@@ -13,6 +13,7 @@ struct TypeCardsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var viewModel = TypeCardsViewModel()
+    @State private var showDiscardAlert = false
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -72,7 +73,13 @@ struct TypeCardsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button("Cancel") {
+                        if viewModel.hasContent {
+                            showDiscardAlert = true
+                        } else {
+                            dismiss()
+                        }
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(viewModel.saveLabel) {
@@ -86,6 +93,13 @@ struct TypeCardsView: View {
                     .accessibilityHint(viewModel.saveHint)
                 }
             }
+        }
+        .interactiveDismissDisabled(viewModel.hasContent)
+        .alert("Discard Cards?", isPresented: $showDiscardAlert) {
+            Button("Discard Cards", role: .destructive) { dismiss() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The cards you typed won't be saved.")
         }
     }
 }

@@ -7,34 +7,34 @@ import UIKit
 
 enum ReleaseNotes {
     static let current = ReleaseNote(
-        release: 2,
-        version: "2.0",
-        headline: String(localized: "QuickStudy has been rebuilt around studying every day."),
+        release: 3,
+        version: "2.1",
+        headline: String(localized: "Get from your notes to your first quiz faster, and fix what you miss."),
         features: [
             .init(
-                symbol: "house",
-                title: String(localized: "One session a day"),
-                detail: String(localized: "Today shows only the cards that are due, plus your weakest card.")
+                symbol: "checkmark.circle",
+                title: String(localized: "Quiz yourself right away"),
+                detail: String(localized: "Save a set, then tap Quiz Me Now while your notes are still fresh.")
             ),
             .init(
-                symbol: "rectangle.stack",
-                title: String(localized: "Drafts are kept"),
-                detail: String(localized: "Swipe to remove. No more approving every card.")
+                symbol: "arrow.counterclockwise",
+                title: String(localized: "Fix what you miss"),
+                detail: String(localized: "Retry missed cards after a quiz, or drill them from Today or Stats.")
             ),
             .init(
-                symbol: "doc.text.magnifyingglass",
-                title: String(localized: "Linked to your notes"),
-                detail: String(localized: "Each card links back to the page and passage it came from.")
+                symbol: "calendar",
+                title: String(localized: "A fairer schedule"),
+                detail: String(localized: "Extra practice no longer pushes cards further away, and every card you miss comes back tomorrow.")
             ),
             .init(
-                symbol: "lightbulb",
-                title: String(localized: "Know why"),
-                detail: String(localized: "Every answer explains why it's right. Missed cards come back tomorrow.")
+                symbol: "keyboard",
+                title: String(localized: "Type your own cards"),
+                detail: String(localized: "Type Cards is now in New Set, and it's always free.")
             ),
             .init(
                 symbol: "flame.fill",
-                title: String(localized: "Streaks and Streak Freezes"),
-                detail: String(localized: "Session results, streaks, and a freeze for every full study week.")
+                title: String(localized: "Smarter Streak Freezes"),
+                detail: String(localized: "They're only used when they can save your streak.")
             )
         ],
         proFeature: .init(

@@ -35,6 +35,7 @@ struct PaywallHeaderView: View {
                     Text("They reset on \(GenerationAllowance.resetDate().formatted(.dateTime.month(.wide).day())).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, Spacing.sm)
             }
@@ -56,6 +57,8 @@ struct PaywallHeaderView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+
+            PaywallLegalLinks()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.horizontal, Spacing.lg)

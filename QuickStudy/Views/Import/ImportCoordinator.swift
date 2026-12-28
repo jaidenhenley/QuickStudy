@@ -105,6 +105,7 @@ final class ImportCoordinator {
     private var pendingPasteText: String? = nil
     private var chosenPageIndices: [Int]? = nil
     private var awaitingConsent: DraftRequest? = nil
+    private var isConsentWaiting = false
     private var pendingConsentDecision: HostedConsent.Decision? = nil
     private var generationTask: Task<Void, Never>? = nil
     private var presentAfterProgress: ProgressHandoff? = nil
@@ -153,7 +154,7 @@ final class ImportCoordinator {
 
     /// Presenting a sheet while another is dismissing drops the second one, so the
     /// picker records a choice and this runs once it has fully dismissed.
-    func presentPendingSource() {
+    func presentPendingSource(replacingDraft: Bool = false) {
         guard let source = pendingSource else { return }
         // Typed cards cost no generation and leave a waiting draft alone.
         guard source != .typeCards else {
@@ -169,21 +170,24 @@ final class ImportCoordinator {
             return
         }
         // A second draft would overwrite the first, and the first cost a generation.
-        guard !hasWorkToReplace else {
+        guard replacingDraft || !hasWorkToReplace else {
             showReplaceDraftAlert = true
             return
         }
         proceedWithPendingSource()
     }
 
+    /// The waiting draft stays until the new one is ready to take its place, so closing the
+    /// source or a failed import doesn't lose cards that cost a generation.
     func replacePendingDraft() {
         cancelGeneration()
-        draftStore?.set(nil)
-        presentPendingSource()
+        presentPendingSource(replacingDraft: true)
     }
 
     func cancelReplaceDraft() {
         pendingSource = nil
+        showReplaceDraftAlert = false
+        presentWaitingConsent()
     }
 
     func presentPaywall() {
@@ -207,6 +211,16 @@ final class ImportCoordinator {
     func presentSavedCards() {
         guard !savedCardIDs.isEmpty else { return }
         showSavedCards = true
+    }
+
+    /// A waiting cloud question goes before the quiz: leaving the quiz can bring up the first
+    /// paywall, which would close the question and drop the import.
+    func finishSavedCardsDismiss(study: StudyViewModel) {
+        if isConsentWaiting {
+            presentWaitingConsent()
+        } else {
+            startSavedCardsQuiz(study: study)
+        }
     }
 
     func startSavedCardsQuiz(study: StudyViewModel) {
@@ -347,7 +361,7 @@ final class ImportCoordinator {
             if let aiSettings, AICapability.state(for: aiSettings) == .unsupportedDevice {
                 run = nil
                 discardRetainedWork()
-                showTypeCards = true
+                showTypeCards = !quizzesSavedCards
                 return
             }
             guard checkOnDeviceReadiness() else { return }
@@ -431,6 +445,8 @@ final class ImportCoordinator {
     func cancelGeneration() {
         generationTask?.cancel()
         generationTask = nil
+        awaitingConsent = nil
+        isConsentWaiting = false
         stage = .idle
         draftingTitle = nil
         run = nil
@@ -464,7 +480,25 @@ final class ImportCoordinator {
         }
     }
 
+    /// The question arrives when reading ends, which can be while the user is typing cards.
+    /// Presenting it then would replace their sheet and lose the text.
+    private var isShowingSomethingElse: Bool {
+        showSourcePicker || pendingSource != nil || showTypeCards || showSavedCards || showReplaceDraftAlert
+    }
+
+    func presentWaitingConsent() {
+        guard isConsentWaiting else { return }
+        presentConsent()
+    }
+
     private func presentConsent() {
+        guard !isShowingSomethingElse else {
+            isConsentWaiting = true
+            return
+        }
+        isConsentWaiting = false
+        stage = .idle
+        draftingTitle = nil
         guard showDraftingProgress else {
             showHostedConsent = true
             return
@@ -500,7 +534,7 @@ final class ImportCoordinator {
             generationTask = Task { await self.startDrafting(request, study: study) }
         case let .capture(source):
             pendingSource = source
-            presentPendingSource()
+            presentPendingSource(replacingDraft: true)
         }
     }
 
@@ -582,9 +616,10 @@ final class ImportCoordinator {
     }
 
     /// A cancelled run has already been reset by `cancelGeneration`, and a new run may
-    /// have started since, so only a run that finished on its own clears the status.
+    /// have started since, so only a run that finished on its own clears the status. A run
+    /// still waiting to ask about the cloud keeps its status, so nothing replaces it unasked.
     private func endRun() {
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, !isConsentWaiting else { return }
         stage = .idle
         draftingTitle = nil
     }
@@ -613,8 +648,6 @@ final class ImportCoordinator {
         if needsConsent(sourceLength: retainedText.utf16.count) {
             awaitingConsent = request
             if case .reading = stage { run?.readingFinishedAt = .now }
-            stage = .idle
-            draftingTitle = nil
             presentConsent()
             return
         }

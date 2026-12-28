@@ -68,4 +68,24 @@ struct ImportFlowTests {
         #expect(viewModel.isSelected(11))
         #expect(viewModel.summary == "10 pages selected")
     }
+
+    @Test func replacingADraftKeepsItUntilTheNewOneIsReady() {
+        let store = DraftStore()
+        let original = store.pending
+        defer { store.set(original) }
+        let waiting = draft(lines: ["Some notes."], pageBreaks: nil)
+        store.set(waiting)
+
+        let coordinator = ImportCoordinator()
+        coordinator.draftStore = store
+        coordinator.hasUnlimitedGenerations = true
+        coordinator.pendingSource = .paste
+        coordinator.presentPendingSource()
+        #expect(coordinator.showReplaceDraftAlert)
+        #expect(!coordinator.showPasteSheet)
+
+        coordinator.replacePendingDraft()
+        #expect(coordinator.showPasteSheet)
+        #expect(store.pending?.id == waiting.id)
+    }
 }

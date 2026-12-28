@@ -30,6 +30,11 @@ final class TypeCardsViewModel {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !completeEntries.isEmpty
     }
 
+    var hasContent: Bool {
+        ([title] + entries.flatMap { [$0.term, $0.definition] })
+            .contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
     var saveLabel: String {
         let count = completeEntries.count
         return String(localized: "Save \(count) cards")

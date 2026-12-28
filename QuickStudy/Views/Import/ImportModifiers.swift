@@ -69,13 +69,19 @@ struct ImportModifiers: ViewModifier {
             }
             .sheet(
                 isPresented: $coordinator.showSourcePicker,
-                onDismiss: { coordinator.presentPendingSource() }
+                onDismiss: {
+                    coordinator.presentPendingSource()
+                    coordinator.presentWaitingConsent()
+                }
             ) {
                 NewSetSheet(coordinator: coordinator)
             }
             .sheet(
                 isPresented: $coordinator.showHostedConsent,
-                onDismiss: { coordinator.resumeAfterConsent(study: studyViewModel) }
+                onDismiss: {
+                    coordinator.resumeAfterConsent(study: studyViewModel)
+                    coordinator.startSavedCardsQuiz(study: studyViewModel)
+                }
             ) {
                 HostedConsentSheet(
                     setup: DraftingSetup.current(settings: studyViewModel.aiSettings),
@@ -91,13 +97,19 @@ struct ImportModifiers: ViewModifier {
                     coordinator.stashPastedText(text)
                 }
             }
-            .sheet(isPresented: $coordinator.showTypeCards, onDismiss: { coordinator.presentSavedCards() }) {
+            .sheet(
+                isPresented: $coordinator.showTypeCards,
+                onDismiss: {
+                    coordinator.presentSavedCards()
+                    coordinator.presentWaitingConsent()
+                }
+            ) {
                 TypeCardsView(onSaved: coordinator.noteSavedCards)
                     .environment(studyViewModel)
             }
             .sheet(
                 isPresented: $coordinator.showSavedCards,
-                onDismiss: { coordinator.startSavedCardsQuiz(study: studyViewModel) }
+                onDismiss: { coordinator.finishSavedCardsDismiss(study: studyViewModel) }
             ) {
                 CardsSavedSheet(
                     savedCount: coordinator.savedCardIDs.count,
