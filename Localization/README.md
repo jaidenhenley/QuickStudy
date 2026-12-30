@@ -11,7 +11,7 @@ The app ships in English plus Spanish (Latin America `es-419`, Spain `es-ES`), F
 | `QuickStudy/SampleSet.xcstrings` | The built-in Photosynthesis sample set |
 | `QuickStudy/QuickStudy.storekit` | Plan names for local StoreKit testing |
 | `AppStoreMetadata/<App Store locale>/` | App Store listing text and plan names, one file per field |
-| `store-screenshots/localized/<locale>/` | Store screenshots per language |
+| `../QuickStudy-Assets/store-screenshots/localized/<locale>/` | Store screenshots per language |
 
 Xcode fills the catalogs from code on every build. English stays in the code; translations are only in the catalogs.
 
@@ -57,10 +57,10 @@ Captures `01` to `07` are the seven store screenshots' screens.
 
 ```sh
 python3 Localization/tools/shots.py ja /tmp/qs-ja
-node store-screenshots/engine/studio.mjs render store-screenshots/localized/ja/screens.html
+node ../QuickStudy-Assets/store-screenshots/engine/studio.mjs render ../QuickStudy-Assets/store-screenshots/localized/ja/screens.html
 ```
 
-The 1320 × 2868 results land in `store-screenshots/localized/ja/out/screens/`.
+The 1320 × 2868 results land in `../QuickStudy-Assets/store-screenshots/localized/ja/out/screens/`.
 
 ## Review page
 

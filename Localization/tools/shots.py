@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build store-screenshots/localized/<locale>/screens.html from the English final slides.
+"""Build ../QuickStudy-Assets/store-screenshots/localized/<locale>/screens.html from the English final slides.
 
 usage: shots.py <locale> <captures dir with <locale>-NN-name.png>
 """
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WS = ROOT / "store-screenshots"
+WS = ROOT.parent / "QuickStudy-Assets" / "store-screenshots"
 COPY = ROOT / "Localization" / "screenshot-headlines.json"
 NAMES = ["01-newset", "02-today", "03-quiz-selected", "04-correct-why", "05-wrong", "06-complete", "07-library"]
 HTML_LANG = {"es-419": "es-419", "es-ES": "es-ES", "fr": "fr", "de": "de", "ja": "ja", "ko": "ko", "pt-BR": "pt-BR"}
